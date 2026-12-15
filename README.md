@@ -1,2 +1,2 @@
-# PokéPulse v0.1
-Unofficial Pokémon GO companion. Uses the community lily dex event feed and PokéAPI. Main-series Pokémon statistics are not GO combat stats. Collections and cache are saved locally. No account login or push notifications. All Pokémon IP belongs to its respective owners.
+# PokéPulse v0.2
+Unofficial Pokémon GO companion. Schedule: lily dex / GO Calendar. Extended details: Leak Duck API (Leek Duck). Pokémon species and main-series stats: PokéAPI. Event details are matched by article URL and date; missing details are not inferred. Bookmarks and collection are local. Calendar export includes a suggested 30-minute reminder; notification delivery depends on the calendar app. Pokémon IP belongs to its owners.
