@@ -1,2 +1,2 @@
-# pokepulse
-PokéPulse — unofficial Pokémon GO companion web app
+# PokéPulse v0.1
+Unofficial Pokémon GO companion. Uses the community lily dex event feed and PokéAPI. Main-series Pokémon statistics are not GO combat stats. Collections and cache are saved locally. No account login or push notifications. All Pokémon IP belongs to its respective owners.
