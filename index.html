@@ -43,6 +43,60 @@ html[data-theme="christmas"] body:after{content:'';position:fixed;inset:-180px 0
 #cp summary{cursor:pointer;color:var(--mint);padding:12px 0}
 .toolbar select{max-width:100%}
 @media(max-width:700px){nav button{min-width:0;font-size:clamp(9px,2.6vw,11px);padding-inline:0;letter-spacing:-.2px}nav button[data-page=saved]{flex:1.3}}
+nav [data-page=more]{display:none}
+nav{gap:3px;max-height:calc(100vh - 110px);overflow:auto}
+nav button{padding:10px}
+.quick,.metrics,.month,.pair{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.quick{margin:18px 0}
+.quick button{padding:14px;font-weight:750;background:linear-gradient(145deg,#8792ff19,transparent),var(--panel);color:inherit}
+.quick span{display:block;font-size:22px;color:var(--mint);margin-bottom:6px}
+.quick button:hover,.month button:hover{border-color:var(--mint)}
+.metrics{margin:15px 0;grid-template-columns:repeat(3,minmax(0,1fr));font-size:12px}
+.metrics .tile{text-align:center;padding:12px 4px}
+.metrics b{display:block;color:var(--mint);font-size:22px}
+.badge,.pref,.legend,.month span{display:flex;gap:12px;align-items:center}
+.badge>span{font-size:42px}
+.badge,.boss,.tile,main{overflow-wrap:anywhere}
+.boss{padding:14px 0;border-top:1px solid var(--line);margin:12px 0}
+.field{display:grid;gap:5px;font-size:13px;margin:10px 0;min-width:0}
+.field input,.field select{min-width:0;width:100%;background:var(--bg);color:inherit;border-radius:10px;border:1px solid var(--line);padding:12px}
+.pref{justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.pref input{width:20px;height:20px;accent-color:var(--mint)}
+#toasts{position:fixed;top:65px;left:50%;transform:translateX(-50%);z-index:10;width:min(90vw,440px)}
+#toasts button{background:var(--mint);color:var(--bg);border-radius:12px;padding:14px;border:none;margin:4px;width:100%}
+.month{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.month button{border-radius:10px;border:1px solid var(--line);background:var(--bg);color:inherit;padding:10px 0}
+.month .today{border-color:var(--mint)}
+.month button[aria-pressed=true]{background:#354565;color:white;border-color:#a5bdfd}
+.month span{justify-content:center;min-height:6px;margin-top:5px;gap:3px}
+.month i[class],.legend i{display:inline-block;border-radius:50%;width:6px;height:6px}
+.legend{font-size:12px;gap:6px;margin-top:12px;flex-wrap:wrap}
+.cd{background:#ffbb50}.raid{background:#b599ff}.other{background:#44bfaa}
+.pair{grid-template-columns:1fr 1fr;text-align:center}
+.pair img{width:100%;max-height:190px;object-fit:contain;display:block}
+.hunt{background:radial-gradient(ellipse at 75% 42%,#9477ff33,transparent 45%),var(--panel)}
+summary{cursor:pointer;padding:10px 0;font-weight:700}
+[data-theme=Mystic]{--mint:#80cfff;--accent:#77afff;--panel:#132943}
+[data-theme=Valor]{--mint:#ff9a9a;--accent:#ff626d;--panel:#341d2a}
+[data-theme=Instinct]{--mint:#ffdc66;--accent:#ffcc44;--panel:#302a21}
+[data-theme=Light]{color-scheme:light;--bg:#eef3fa;--panel:#fff;--line:#cdd7e5;--muted:#465670;--mint:#006856;--accent:#b82e52}
+[data-theme=Light] :is(body,header,nav,dialog,.btn,.pokemon,.ev-facts>div,.ev-mon,.ev-bonuses>div,.ev-section,.ev-timer,.hero,.ev-description,.ev-muted,.ev-actions,.notice,.ev-card-highlights>div){background:var(--panel);color:#17223a}
+[data-theme=Light] body{background:var(--bg)}
+[data-theme=Light] :is(.primary,.chip.active,nav button.active){background:#203963;color:white}
+[data-theme=Light] :is(.ev-kicker,.ev-shiny,.date,.ev-card-timer,.source a){color:#006856}
+@media(max-width:940px){.quick{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){nav{max-height:none;gap:1px}nav [data-page=more]{display:block}nav :is([data-page=news],[data-page=dex],[data-page=saved],[data-page=about],[data-page=month],[data-page=trainer]){display:none}nav button{padding:7px 0;min-width:0}nav [data-page=hunt]{flex:1.6}.quick button{padding:11px;font-size:13px}.quick span{display:inline;margin-right:6px;font-size:16px}}
+@media(prefers-reduced-motion:no-preference){main>.intro{animation:enter .22s ease-out}@keyframes enter{from{opacity:.65;transform:translateY(4px)}}}
+[data-theme=Light] .close{color:white}
+[data-theme=Light] .ev-card-highlights div{color:#17493b}
+[data-theme=Light] .ev-card-highlights{color:#17493b}
+[data-theme=Light] .ev-card-highlights div,[data-theme=Light] .ev-bonuses>div{background:#e8f6f0}
+[data-theme=Light] .ev-facts>div{background:#eef3fa}
+[data-theme=Light] .ev-facts small{color:#465670}
+[data-theme=Light] .ev-card .btn{color:#203963}
+[data-theme=Light] .hero .count{color:#006856}
+@media(max-width:360px){.quick button{padding:10px 5px}.quick span{font-size:13px}.tile{padding:12px}.spot img{margin:-12px -12px 12px;width:calc(100% + 24px)}}
+dialog #toasts{position:static;transform:none;width:100%;clear:both}dialog #toasts button{margin:6px 0}
 </style></head><body><header><div class="head"><div class="brand"><div class="logo">ϟ</div><div>PokéPulse<small>TRAINER COMPANION</small></div></div><div class="status" id="status"><i class="dot"></i>Connecting…</div></div></header><div class="shell"><nav aria-label="Main navigation"><button data-page="home"><span>⌂</span> Home</button><button data-page="events"><span>▣</span> Events</button><button data-page="news"><span>◈</span> News</button><button data-page="dex"><span>◉</span> Pokédex</button><button data-page="saved"><span>☆</span> Collection</button><button data-page="about"><span>⚙</span> Settings</button></nav><main id="main" aria-live="polite"></main></div><dialog id="detail"><button class="close" aria-label="Close">×</button><div id="detailbody"></div></dialog><script>
 'use strict';const $=s=>document.querySelector(s),main=$('#main'),dialog=$('#detail'),body=$('#detailbody');const API='https://mknepprath.github.io/lily-dex-api/events.json', POKE='https://pokeapi.co/api/v2/', ART='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/';const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const title=x=>String(x??'').replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());const safe=u=>{try{const p=new URL(u);return p.protocol==='https:'?esc(p.href):''}catch{return ''}};const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};let saved=new Set(read('pp.saved',[])),eventData=null,dexData=null,eventError='',dexError='',eventBusy=false,dexBusy=false,eventTime=0,page='home',filter='all',category='all',query='',dexPage=0,modalSeq=0;const PAGE_SIZE=36;const tags={CD:'Community Day',RB:'Raid Boss',RH:'Raid Hour',SH:'Spotlight Hour',MM:'Max Monday',MB:'Max Battle',GBL:'GO Battle League',E:'Event',R:'Research',RD:'Research Day',GP:'GO Party',PGF:'GO Fest'};
 async function fetchJSON(url){const c=new AbortController(),t=setTimeout(()=>c.abort(),18000);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
@@ -108,7 +162,7 @@ async function loadNews(force=false){
  }catch{
  try{headlines=await fetchJSON('./news.json');newsStatus='Bundled announcements · check official site for updates'}catch{newsStatus='Feed unavailable · see official site'}
  }
- if(['home','news'].includes(page))render()
+ if(!newsStatus.startsWith('Bundled')&&!newsStatus.startsWith('Cached'))trainerApp.newsAlert();if(['home','news'].includes(page))render()
 }
 function newsPage(){
  return intro('Pokémon GO','Official news',newsStatus+' · '+zoneLabel())+`<div class="grid">${Object.entries(headlines).filter(([k])=>/^[\w-]+$/.test(k)).map(([slug,t],i)=>`<a class="tile headline" href="${official}/${slug}" target="_blank" rel="noopener"><div class="eyebrow">${i===0?'Latest in feed':'Announcement'} ↗</div><h3>${esc(t)}</h3></a>`).join('')}</div><p><a class="official" href="${official}" target="_blank" rel="noopener">All official news ↗</a></p>`+footer()
@@ -126,14 +180,14 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-live]')){catego
 
 const zoneFormat=new Intl.DateTimeFormat('en-GB',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});function dateMs(s){if(!s)return NaN;if(/(?:Z|[+-]\d\d:\d\d)$/i.test(s))return Date.parse(s);const m=String(s).match(/^(\d{4})-(\d\d)-(\d\d)(?:T(\d\d):(\d\d)(?::(\d\d))?)?/);if(!m)return NaN;const target=Date.UTC(+m[1],+m[2]-1,+m[3],+(m[4]||0),+(m[5]||0),+(m[6]||0));let result=target;for(let i=0;i<3;i++){const p=Object.fromEntries(zoneFormat.formatToParts(new Date(result)).map(x=>[x.type,x.value]));const seen=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second);result+=target-seen}return result}const fmt=n=>Number.isFinite(n)?new Intl.DateTimeFormat('en-GB',{timeZone:zone,weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit',hourCycle:clock}).format(n):'Time unavailable';const phase=e=>Date.now()<e.start?'upcoming':Date.now()<e.end?'live':'past';const countdown=n=>{let s=Math.max(0,Math.floor((n-Date.now())/1000));return `${Math.floor(s/86400)}d ${String(Math.floor(s/3600)%24).padStart(2,'0')}h ${String(Math.floor(s/60)%60).padStart(2,'0')}m ${String(s%60).padStart(2,'0')}s`};
 let resolveGlobal=()=>{};
-async function loadEvents(force=false){if(eventBusy)return;eventBusy=true;eventError='';if(['home','events'].includes(page))render();try{const r=await cached('pp.events',API,30*60000,d=>Array.isArray(d),force);eventData=r.data.filter(e=>e&&typeof e.startDate==="string"&&typeof e.endDate==="string").map((e,i)=>({...e,key:String(e.id??i),start:dateMs(e.startDate),end:dateMs(e.endDate)})).filter(e=>Number.isFinite(e.start)&&Number.isFinite(e.end)).sort((a,b)=>a.start-b.start);for(const e of eventData){
+async function loadEvents(force=false){if(eventBusy)return;eventBusy=true;eventError='';if(['home','events','month','raids'].includes(page))render();try{const r=await cached('pp.events',API,30*60000,d=>Array.isArray(d),force);eventData=r.data.filter(e=>e&&typeof e.startDate==="string"&&typeof e.endDate==="string").map((e,i)=>({...e,key:String(e.id??i),start:dateMs(e.startDate),end:dateMs(e.endDate)})).filter(e=>Number.isFinite(e.start)&&Number.isFinite(e.end)).sort((a,b)=>a.start-b.start);for(const e of eventData){
  const g=guide(e);
  if(g?.name){e.pokemonDexNrs=[...new Set([g.id,...(e.pokemonDexNrs||[])])];if(g.id===935){e.title='Charcadet Community Day';if(!e.imageURL||e.imageURL.includes('cd-default'))e.imageURL=ART+'935.png'}}
 }
-resolveGlobal();eventTime=r.time;if(r.stale)eventError='Showing cached events; refresh failed.'}catch(e){eventError='Could not reach the event feed. Check your internet connection and retry.'}finally{eventBusy=false;status();if(['home','events'].includes(page))render()}}
+resolveGlobal();eventTime=r.time;trainerApp.tick();if(r.stale)eventError='Showing cached events; refresh failed.'}catch(e){eventError='Could not reach the event feed. Check your internet connection and retry.'}finally{eventBusy=false;status();if(['home','events','month','raids'].includes(page))render()}}
 async function loadDex(force=false){if(dexBusy)return;dexBusy=true;dexError='';if(page==='dex'||page==='saved')render();try{const r=await cached('pp.dex',POKE+'pokemon-species?limit=2000',7*86400000,d=>Array.isArray(d.results),force);dexData=r.data.results.map(p=>({name:p.name,id:Number(p.url.split('/').filter(Boolean).pop())})).filter(p=>Number.isFinite(p.id)).sort((a,b)=>a.id-b.id);if(r.stale)dexError='Using cached Pokédex.'}catch(e){dexError='PokéAPI is unavailable. Check your internet connection and retry.'}finally{dexBusy=false;if(page==='dex'||page==='saved')render()}}
 function status(){const s=$('#status');s.innerHTML=`<i class="dot ${eventData&&!eventError?'ok':''}"></i>${eventBusy?'Syncing events…':eventError?'Feed unavailable / cached':eventData?'Event feed connected':'Not connected'}`}
-function go(p){if(!['home','events','dex','saved','about','news'].includes(p))p='home';page=p;document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.page===p);b.setAttribute('aria-current',b.dataset.page===p?'page':'false')});render();if((p==='dex'||p==='saved')&&!dexData&&!dexBusy)loadDex();window.scrollTo(0,0)}function navigate(p){location.hash=p;go(p)}window.addEventListener('hashchange',()=>go(location.hash.slice(1)));const intro=(k,h,d)=>`<div class="intro"><div class="eyebrow">${k}</div><h1>${h}</h1><p class="muted">${d}</p></div>`;const notice=(msg,act)=>`<div class="notice empty">${esc(msg)}${act?`<br><button class="btn" data-action="${act}">Try again</button>`:''}</div>`;const footer=()=>`<div class="source">Unofficial fan project. Event data: <a href="https://lilydex.com/docs" target="_blank" rel="noopener">lily dex API</a> / GO Calendar. Extended details: <a href="https://pokelitee.github.io/leak-duck/" target="_blank" rel="noopener">Leak Duck API</a> / Leek Duck. Pokédex: <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokéAPI</a>. Pokémon artwork and names belong to their respective owners. Not affiliated with Nintendo, The Pokémon Company or the Pokémon GO developers.</div>`;function eventsFor(f='all'){return (eventData||[]).filter(e=>f==='all'?phase(e)!=='past':phase(e)===f)}function eventCard(e){let p=phase(e),img=safe(e.imageURL);return `<article class="tile event">${img?`<img loading="lazy" src="${img}" alt="" onerror="this.hidden=true">`:''}<div class="inside"><div class="tag ${p==='upcoming'?'up':''}">${esc(tags[e.tag]||e.tag||'Event')} · ${p==='live'?'Live now':p==='past'?'Ended':'Upcoming'}</div><h3>${esc(e.title||e.summary)}</h3><div class="date">${fmt(e.start)} → ${fmt(e.end)} ${zoneLabel()}</div>${p!=='past'?`<div class="muted" data-count="${p==='live'?e.end:e.start}" style="font-size:12px">${p==='live'?'Ends in':'Starts in'} ${countdown(p==='live'?e.end:e.start)}</div>`:''}<button class="btn" data-event="${esc(e.key)}">Event details →</button></div></article>`}function eventList(es){return es.length?es.map(eventCard).join(''):notice(eventBusy?'Loading event schedule…':eventError||'No matching events in the feed.',eventError?'refresh-events':'')}
+function go(p){if(!['home','events','dex','saved','about','news','hunt','trainer','month','raids','more'].includes(p))p='home';page=p;document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.page===p);b.setAttribute('aria-current',b.dataset.page===p?'page':'false')});render();if((p==='dex'||p==='saved')&&!dexData&&!dexBusy)loadDex();window.scrollTo(0,0)}function navigate(p){location.hash=p;go(p)}window.addEventListener('hashchange',()=>go(location.hash.slice(1)));const intro=(k,h,d)=>`<div class="intro"><div class="eyebrow">${k}</div><h1>${h}</h1><p class="muted">${d}</p></div>`;const notice=(msg,act)=>`<div class="notice empty">${esc(msg)}${act?`<br><button class="btn" data-action="${act}">Try again</button>`:''}</div>`;const footer=()=>`<div class="source">Unofficial fan project. Event data: <a href="https://lilydex.com/docs" target="_blank" rel="noopener">lily dex API</a> / GO Calendar. Extended details: <a href="https://pokelitee.github.io/leak-duck/" target="_blank" rel="noopener">Leak Duck API</a> / Leek Duck. Pokédex: <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokéAPI</a>. Pokémon artwork and names belong to their respective owners. Not affiliated with Nintendo, The Pokémon Company or the Pokémon GO developers.</div>`;function eventsFor(f='all'){return (eventData||[]).filter(e=>f==='all'?phase(e)!=='past':phase(e)===f)}function eventCard(e){let p=phase(e),img=safe(e.imageURL);return `<article class="tile event">${img?`<img loading="lazy" src="${img}" alt="" onerror="this.hidden=true">`:''}<div class="inside"><div class="tag ${p==='upcoming'?'up':''}">${esc(tags[e.tag]||e.tag||'Event')} · ${p==='live'?'Live now':p==='past'?'Ended':'Upcoming'}</div><h3>${esc(e.title||e.summary)}</h3><div class="date">${fmt(e.start)} → ${fmt(e.end)} ${zoneLabel()}</div>${p!=='past'?`<div class="muted" data-count="${p==='live'?e.end:e.start}" style="font-size:12px">${p==='live'?'Ends in':'Starts in'} ${countdown(p==='live'?e.end:e.start)}</div>`:''}<button class="btn" data-event="${esc(e.key)}">Event details →</button></div></article>`}function eventList(es){return es.length?es.map(eventCard).join(''):notice(eventBusy?'Loading event schedule…':eventError||'No matching events in the feed.',eventError?'refresh-events':'')}
 function home(){const es=eventsFor(),live=eventsFor('live'),up=eventsFor('upcoming'),featured=live.find(e=>e.tag==='CD')||up.find(e=>e.tag==='CD')||up[0]||live[0];return '<div class="festive-banner"><span aria-hidden="true">❄</span> Christmas at PokéPulse · Happy holidays, Trainer!</div>'+intro('Your adventure starts here','Trainer dashboard','Stay ahead of the next event, explore Pokémon and build your collection.')+`${highlights(live,up)}${!featured?`<section class="hero"><div class="eyebrow">${featured?'Featured event · '+(phase(featured)==='live'?'Live now':'Upcoming'):'Event schedule'}</div><h2>${featured?esc(featured.title||featured.summary):eventBusy?'Connecting to the event feed…':'Explore what’s next'}</h2><p class="muted">${featured?fmt(featured.start)+' – '+fmt(featured.end)+' '+zoneLabel():esc(eventError||'Stay tuned! New events will appear here when available.')}</p>${featured?`<div class="count" data-count="${phase(featured)==='live'?featured.end:featured.start}">${phase(featured)==='live'?'Ends in':'Starts in'} ${countdown(phase(featured)==='live'?featured.end:featured.start)}</div><button class="btn primary" data-event="${esc(featured.key)}">View event</button>`:`<button class="btn primary" data-action="refresh-events" style="margin-top:15px">Refresh events</button>`}</section>`:''}<div class="section"><div class="sectionhead"><h2>Explore</h2></div><div class="grid">${[['events','▣','Event calendar','Live and upcoming events'],['dex','◉','Pokédex','Search every indexed species'],['saved','☆','My collection',`${saved.size} saved Pokémon`],['about','⚙','Settings','Data sources and installation']].map(([p,i,t,d])=>`<button class="tile action" data-go="${p}"><span class="symbol">${i}</span><h3>${t}</h3><p class="muted">${d}</p></button>`).join('')}</div></div><div class="section"><div class="sectionhead"><h2>Coming up</h2><button class="btn" data-go="events">All events</button></div><div class="grid">${eventList(up.slice(0,4))}</div></div>${footer()}`}
 function events(){const types=[...new Set((eventData||[]).map(e=>e.tag).filter(Boolean))].sort((a,b)=>(tags[a]||a).localeCompare(tags[b]||b));const es=eventsFor(filter).filter(e=>category==='all'||e.tag===category);return intro('Live intelligence','Event calendar','Times in '+zoneLabel()+'. Community feed schedules can change.')+`<div class="toolbar"><select id="category" aria-label="Event type"><option value="all">All event types</option>${types.map(t=>`<option value="${esc(t)}" ${category===t?'selected':''}>${esc(tags[t]||t)}</option>`).join('')}</select><button class="btn" data-action="refresh-events" ${eventBusy?'disabled':''}>↻ Refresh</button></div><div class="chips">${[['all','Current & upcoming'],['live','Live now'],['upcoming','Upcoming'],['past','Past']].map(([f,l])=>`<button class="chip ${filter===f?'active':''}" data-filter="${f}">${l}</button>`).join('')}</div><p class="muted" style="margin-bottom:12px;font-size:12px">${eventTime?'Fetched '+fmt(eventTime)+ ' '+zoneLabel()+' · ':''}${es.length} events ${esc(eventError)}</p><div class="grid">${eventList(es)}</div>${footer()}`}
 function monCard(p){return `<button class="pokemon" data-mon="${p.id}">${saved.has(p.id)?'<span class="star">★</span>':''}<span class="num">#${String(p.id).padStart(4,'0')}</span><img src="${ART+p.id}.png" loading="lazy" alt="" onerror="this.style.visibility='hidden'"><strong>${esc(title(p.name))}</strong></button>`}function dexResults(){let list=(dexData||[]).filter(p=>page!=='saved'||saved.has(p.id));const q=query.trim().toLowerCase();if(q&&page==='dex')list=list.filter(p=>p.name.includes(q.replace(/ /g,'-'))||String(p.id)===q.replace(/^#/,'').replace(/^0+(?=\d)/,''));let max=Math.max(1,Math.ceil(list.length/PAGE_SIZE));dexPage=Math.min(dexPage,max-1);return `<p class="muted" style="margin:0 0 12px;font-size:12px">${list.length} Pokémon ${esc(dexError)}</p><div class="dexgrid">${list.length?list.slice(dexPage*PAGE_SIZE,(dexPage+1)*PAGE_SIZE).map(monCard).join(''):notice(dexBusy?'Loading the Pokédex…':dexError|| (page==='saved'?'No saved Pokémon yet. Open the Pokédex and save your favourites.':'No Pokémon match your search.'),dexError?'refresh-dex':'')}</div>${max>1?`<div class="pager"><button class="btn" data-action="prev" ${dexPage===0?'disabled':''}>← Previous</button><span>${dexPage+1} / ${max}</span><button class="btn" data-action="next" ${dexPage>=max-1?'disabled':''}>Next →</button></div>`:''}`}
@@ -141,7 +195,7 @@ function dex(){return intro('National database',page==='saved'?'My collection':'
 let christmasTheme=read('pp.christmasTheme',false)===true;
 function applyChristmasTheme(on){christmasTheme=on===true;document.documentElement.setAttribute('data-theme',christmasTheme?'christmas':'default');const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',christmasTheme?'#102820':'#101522');const sw=document.getElementById('christmas-theme');if(sw)sw.checked=christmasTheme;const label=document.getElementById('christmas-theme-state');if(label)label.textContent=christmasTheme?'On':'Off'}
 document.addEventListener('change',e=>{if(e.target.id==='christmas-theme'){applyChristmasTheme(e.target.checked);write('pp.christmasTheme',christmasTheme)}});
-function about(){return intro('App information','Settings','PokéPulse v0.3 · Independent Pokémon fan project')+`<div class="tile"><h3>Appearance</h3><div class="theme-row" style="margin-top:13px"><div><h3>🎄 Christmas theme</h3><p class="muted">Festive colours, snow and holiday decorations. Your event data stays the same.</p></div><label class="theme-switch"><input type="checkbox" id="christmas-theme" aria-label="Christmas theme" ${christmasTheme?'checked':''}><span id="christmas-theme-state">${christmasTheme?'On':'Off'}</span></label></div></div><div class="section tile">${settingsTime()}</div><div class="section tile"><h3>Data & privacy</h3><p class="muted">Events cached for 30 minutes; the species index for seven days. Your collection is stored in your browser, not uploaded. No account needed.</p><button class="btn" style="margin-top:12px" data-action="refresh-events">Refresh event feed</button></div><div class="section tile"><h3>Install PokéPulse</h3><p class="muted">When hosted over HTTPS, use your browser’s Install app or Add to Home Screen menu. The downloaded HTML opens directly in a browser but cannot install as a PWA from a local file.</p></div>${footer()}`}
+function about(){return intro('App information','Settings','PokéPulse v0.4 · Independent Pokémon fan project')+`<div class="tile"><h3>Appearance</h3><div class="theme-row" style="margin-top:13px"><div><h3>🎄 Christmas theme</h3><p class="muted">Festive colours, snow and holiday decorations. Your event data stays the same.</p></div><label class="theme-switch"><input type="checkbox" id="christmas-theme" aria-label="Christmas theme" ${christmasTheme?'checked':''}><span id="christmas-theme-state">${christmasTheme?'On':'Off'}</span></label></div></div><div class="section tile">${settingsTime()}</div><div class="section tile"><h3>Data & privacy</h3><p class="muted">Events cached for 30 minutes; the species index for seven days. Your collection is stored in your browser, not uploaded. No account needed.</p><button class="btn" style="margin-top:12px" data-action="refresh-events">Refresh event feed</button></div><div class="section tile"><h3>Install PokéPulse</h3><p class="muted">When hosted over HTTPS, use your browser’s Install app or Add to Home Screen menu. The downloaded HTML opens directly in a browser but cannot install as a PWA from a local file.</p></div>${footer()}`}
 function render(){main.innerHTML=page==='home'?home():page==='news'?newsPage():page==='events'?events():page==='dex'||page==='saved'?dex():about();status()}
 function showEvent(key){const e=(eventData||[]).find(x=>x.key===key);if(!e)return;modalSeq++;const img=safe(e.imageURL),url=safe(e.url);body.innerHTML=`<div class="eyebrow">${esc(tags[e.tag]||e.tag||'Event')}</div><h2>${esc(e.title||e.summary)}</h2>${img?`<img class="detailimg" src="${img}" alt="" onerror="this.hidden=true">`:''}<p class="muted">${fmt(e.start)} → ${fmt(e.end)} ${zoneLabel()}</p><p style="color:var(--mint);margin:10px 0" ${phase(e)!=='past'?`data-count="${phase(e)==='live'?e.end:e.start}"`:''}>${phase(e)==='past'?'Event ended':(phase(e)==='live'?'Ends in ':'Starts in ')+countdown(phase(e)==='live'?e.end:e.start)}</p><div class="desc">${esc(e.description||'No additional description provided by the feed.')}</div>${url?`<p style="margin-top:14px"><a href="${url}" target="_blank" rel="noopener">Original event source ↗</a></p>`:''}`;if(!dialog.open)dialog.showModal()}
 async function showMon(id){const seq=++modalSeq,p=(dexData||[]).find(x=>x.id===id);body.innerHTML=`<div class="eyebrow">National Pokédex #${id}</div><h2>${esc(title(p?.name||''))}</h2><p class="muted">Loading Pokémon details…</p>`;if(!dialog.open)dialog.showModal();try{const species=await cached('pp.species.'+id,POKE+'pokemon-species/'+id,7*86400000,d=>!!d.varieties);const v=species.data.varieties.find(x=>x.is_default)||species.data.varieties[0];const mon=await cached('pp.mon.'+id,v.pokemon.url,7*86400000,d=>Array.isArray(d.stats));if(seq!==modalSeq||!dialog.open)return;const m=mon.data,s=species.data,a=m.sprites?.other?.['official-artwork']||{},fl=s.flavor_text_entries?.find(x=>x.language.name==='en')?.flavor_text;body.innerHTML=`<div class="eyebrow">National Pokédex #${id}</div><h2>${esc(title(p?.name||m.name))}</h2><img id="monart" class="detailimg" src="${safe(a.front_default||ART+id+'.png')}" alt="${esc(title(m.name))}"><div class="toolbar"><button class="btn" data-save="${id}">${saved.has(id)?'★ Saved — remove':'☆ Save to collection'}</button>${a.front_shiny?`<button class="btn" id="shiny" data-normal="${safe(a.front_default||ART+id+'.png')}" data-shiny="${safe(a.front_shiny)}">✦ View shiny</button>`:''}</div><div class="types">${m.types.map(t=>`<span class="type">${esc(t.type.name)}</span>`).join('')}</div><div class="metrics"><div class="metric"><b>${m.height/10} m</b><small>Height</small></div><div class="metric"><b>${m.weight/10} kg</b><small>Weight</small></div><div class="metric"><b>${m.stats.reduce((n,x)=>n+x.base_stat,0)}</b><small>Base total</small></div></div><h3>Main-series base stats</h3><p class="muted" style="font-size:12px">Not Pokémon GO combat stats or IVs.</p>${m.stats.map(x=>`<div class="bar"><span>${esc(title(x.stat.name))}</span><div class="track"><div class="fill" style="width:${Math.min(100,x.base_stat/255*100)}%"></div></div><b>${x.base_stat}</b></div>`).join('')}<p class="muted" style="margin-top:15px">${esc(fl?.replace(/[\n\f]/g,' ')||'')}</p>`}catch(e){if(seq===modalSeq&&dialog.open)body.innerHTML+=`<p class="muted">Could not retrieve details. <button class="btn" data-mon="${id}">Retry</button></p><button class="btn" data-save="${id}">${saved.has(id)?'★ Saved — remove':'☆ Save to collection'}</button>`}}
@@ -180,7 +234,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   const b=bonuses(e), groups=mons(e),desc=description(e),r=match(e),raw=Array.isArray(e.pokemonDexNrs)?[...new Set(e.pokemonDexNrs)].filter(n=>Number.isInteger(n)&&n>0):[];
   const matchedNames=raw.map(n=>({name:(dexData||[]).find(p=>p.id===n)?.name?title((dexData||[]).find(p=>p.id===n).name):'#'+n,asset_url:ART+n+'.png'}));
   const url=safe(e.url),progress=Math.min(100,Math.max(0,(Date.now()-e.start)/Math.max(1,e.end-e.start)*100));
-  return `<div class="ev-dialog"><div class="ev-kicker">${esc(tags[e.tag]||e.tag||'Event')} <span class="ev-pill ${phase(e)}">${stateLabel(e)}</span></div><h2 class="ev-title">${esc(eventName(e))}</h2>${safe(e.imageURL)?`<img class="ev-banner" src="${safe(e.imageURL)}" alt="" onerror="this.hidden=true">`:''}<div class="ev-timer">${countdownBox(e)}${phase(e)==='live'?`<div class="ev-progress"><i style="width:${progress}%"></i></div>`:''}</div><section class="ev-section"><h3>Event schedule</h3><div class="ev-facts"><div><small>STARTS</small><b>${fullDate(e.start)}</b></div><div><small>ENDS</small><b>${fullDate(e.end)}</b></div><div><small>TIMEZONE</small><b>${zoneLabel()} · ${e.absolute?'Worldwide':'Local time'}</b></div><div><small>EVENT TYPE</small><b>${esc(tags[e.tag]||e.tag||'Event')}</b></div></div></section>${announcement(e)}${guidePanel(e)}${desc?`<section class="ev-section"><h3>Overview</h3><div class="ev-description">${esc(desc)}</div></section>`:''}${b.length&&!guide(e)?.name?`<section class="ev-section"><h3>Event bonuses</h3><div class="ev-bonuses">${b.map(v=>`<div><span>✦</span>${esc(v)}</div>`).join('')}</div></section>`:''}${groups.map(([k,v])=>`<section class="ev-section"><h3>${esc(labels[k]||title(k.replace(/_/g,' ')))}</h3><div class="ev-mons">${v.map(monTile).join('')}</div></section>`).join('')}${!groups.length&&matchedNames.length?`<section class="ev-section"><h3>Pokémon linked to this event</h3><p class="ev-muted">Matched from the calendar title. Encounter methods and shiny availability are not confirmed here.</p><div class="ev-mons">${matchedNames.map(monTile).join('')}</div></section>`:''}${!guide(e)&&!desc&&!b.length&&!groups.length?`<section class="ev-section ev-empty"><b>${richState==='loading'?'Retrieving event information…':'Stay tuned for more event details!'}</b><p>${richState==='error'?'The extended event feed could not be reached. The calendar schedule is still shown.':'Full rewards, bonuses and activities are not listed in the available feed.'}</p></section>`:''}<section class="ev-section"><h3>Plan your event</h3><div class="ev-actions"><button class="btn primary" data-eventbookmark="${esc(e.key)}">${bookmarked.has(identity(e))?'★ Event saved':'☆ Save event'}</button>${phase(e)!=='past'?`<button class="btn" data-eventcalendar="${esc(e.key)}">${phase(e)==='live'?'Add end reminder':'Add calendar reminder'}</button>`:''}</div><p class="ev-muted">Calendar reminders require importing the downloaded calendar entry. Saved events stay on this device.</p></section><section class="ev-section ev-source"><h3>Sources & updates</h3><p>Schedule: lily dex / GO Calendar.${r?' Additional details: Leek Duck via Leak Duck API.':''} ${eventError?'The schedule may be cached.':''}${richState==='cached'&&r?' Extended details are cached.':''}</p>${richTime&&r?`<p>Details retrieved ${fmt(richTime)} ${zoneLabel()} (not necessarily the original publication time).</p>`:''}<p>Schedules and rewards can change. Missing information is not inferred.</p>${url?`<a href="${url}" target="_blank" rel="noopener">Original event source ↗</a>`:''}</section></div>`;
+  return `<div class="ev-dialog"><div class="ev-kicker">${esc(tags[e.tag]||e.tag||'Event')} <span class="ev-pill ${phase(e)}">${stateLabel(e)}</span></div><h2 class="ev-title">${esc(eventName(e))}</h2>${safe(e.imageURL)?`<img class="ev-banner" src="${safe(e.imageURL)}" alt="" onerror="this.hidden=true">`:''}<div class="ev-timer">${countdownBox(e)}${phase(e)==='live'?`<div class="ev-progress"><i style="width:${progress}%"></i></div>`:''}</div><section class="ev-section"><h3>Event schedule</h3><div class="ev-facts"><div><small>STARTS</small><b>${fullDate(e.start)}</b></div><div><small>ENDS</small><b>${fullDate(e.end)}</b></div><div><small>TIMEZONE</small><b>${zoneLabel()} · ${e.absolute?'Worldwide':'Local time'}</b></div><div><small>EVENT TYPE</small><b>${esc(tags[e.tag]||e.tag||'Event')}</b></div></div></section>${announcement(e)}${guidePanel(e)}${autoGuide(e)}${desc?`<section class="ev-section"><h3>Overview</h3><div class="ev-description">${esc(desc)}</div></section>`:''}${b.length&&!guide(e)?.name?`<section class="ev-section"><h3>Event bonuses</h3><div class="ev-bonuses">${b.map(v=>`<div><span>✦</span>${esc(v)}</div>`).join('')}</div></section>`:''}${groups.map(([k,v])=>`<section class="ev-section"><h3>${esc(labels[k]||title(k.replace(/_/g,' ')))}</h3><div class="ev-mons">${v.map(monTile).join('')}</div></section>`).join('')}${!groups.length&&matchedNames.length?`<section class="ev-section"><h3>Pokémon linked to this event</h3><p class="ev-muted">Matched from the calendar title. Encounter methods and shiny availability are not confirmed here.</p><div class="ev-mons">${matchedNames.map(monTile).join('')}</div></section>`:''}${!guide(e)&&!desc&&!b.length&&!groups.length?`<section class="ev-section ev-empty"><b>${richState==='loading'?'Retrieving event information…':'Stay tuned for more event details!'}</b><p>${richState==='error'?'The extended event feed could not be reached. The calendar schedule is still shown.':'Full rewards, bonuses and activities are not listed in the available feed.'}</p></section>`:''}<section class="ev-section"><h3>Plan your event</h3>${reminder(e)}<div class="ev-actions"><button class="btn primary" data-eventbookmark="${esc(e.key)}">${bookmarked.has(identity(e))?'★ Event saved':'☆ Save event'}</button>${phase(e)!=='past'?`<button class="btn" data-eventcalendar="${esc(e.key)}">${phase(e)==='live'?'Add end reminder':'Add calendar reminder'}</button>`:''}</div><p class="ev-muted">Calendar reminders require importing the downloaded calendar entry. Saved events stay on this device.</p></section><section class="ev-section ev-source"><h3>Sources & updates</h3><p>Schedule: lily dex / GO Calendar.${r?' Additional details: Leek Duck via Leak Duck API.':''} ${eventError?'The schedule may be cached.':''}${richState==='cached'&&r?' Extended details are cached.':''}</p>${richTime&&r?`<p>Details retrieved ${fmt(richTime)} ${zoneLabel()} (not necessarily the original publication time).</p>`:''}<p>${report(e)}Schedules and rewards can change. Missing information is not inferred.</p>${url?`<a href="${url}" target="_blank" rel="noopener">Original event source ↗</a>`:''}</section></div>`;
  }
  function richerCard(e){
   const b=bonuses(e),g=mons(e),d=description(e),img=safe(e.imageURL);
@@ -191,7 +245,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  }
  let openEventKey=null;
  eventCard=richerCard;
- showEvent=function(key){const e=(eventData||[]).find(x=>x.key===key);if(!e)return;modalSeq++;openEventKey=key;{body.innerHTML=detailedBody(e);fillCP(e)};if(!dialog.open)dialog.showModal()};
+ showEvent=function(key){const e=(eventData||[]).find(x=>x.key===key);if(!e)return;modalSeq++;openEventKey=key;dialog.scrollTop=0;{body.innerHTML=detailedBody(e);fillCP(e)};if(!dialog.open)dialog.showModal()};
  dialog.addEventListener('close',()=>{openEventKey=null});
  const oldShowMon=showMon;showMon=function(id){openEventKey=null;return oldShowMon(id)};
  const oldEventsFor=eventsFor;eventsFor=function(f='all'){return f==='bookmarks'?(eventData||[]).filter(e=>bookmarked.has(identity(e))):oldEventsFor(f)};
@@ -201,16 +255,294 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
   const stamp=n=>new Date(n).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
   const enc=s=>String(s).replace(/\\/g,'\\\\').replace(/\r?\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
   const live=phase(e)==='live',start=live?e.end:e.start,end=live?e.end+60000:e.end;
-  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pokepulse//Events//EN','BEGIN:VEVENT','UID:'+enc(e.key+(live?'-end':'')+'@pokepulse'),'DTSTAMP:'+stamp(Date.now()),'DTSTART:'+stamp(start),'DTEND:'+stamp(end),'SUMMARY:'+enc(eventName(e)+(live?' ends':'')),'DESCRIPTION:'+enc(e.url||'PokéPulse event'),'BEGIN:VALARM','TRIGGER:-PT30M','ACTION:DISPLAY','DESCRIPTION:'+enc(eventName(e)),'END:VALARM','END:VEVENT','END:VCALENDAR',''];
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Pokepulse//Events//EN','BEGIN:VEVENT','UID:'+enc(e.key+(live?'-end':'')+'@pokepulse'),'DTSTAMP:'+stamp(Date.now()),'DTSTART:'+stamp(start),'DTEND:'+stamp(end),'SUMMARY:'+enc(eventName(e)+(live?' ends':'')),'DESCRIPTION:'+enc(e.url||'PokéPulse event'),'BEGIN:VALARM','TRIGGER:-PT'+prefs.lead+'M','ACTION:DISPLAY','DESCRIPTION:'+enc(eventName(e)),'END:VALARM','END:VEVENT','END:VCALENDAR',''];
   const blob=new Blob([lines.join('\r\n')],{type:'text/calendar;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='pokepulse-event.ics';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),30000);
  }
- document.addEventListener('click',ev=>{const btn=ev.target.closest('button[data-eventbookmark],button[data-eventcalendar]');if(!btn)return;const e=(eventData||[]).find(x=>x.key===(btn.dataset.eventbookmark||btn.dataset.eventcalendar));if(!e)return;if(btn.dataset.eventcalendar){calendar(e);return}const key=identity(e);bookmarked.has(key)?bookmarked.delete(key):bookmarked.add(key);write('pp.eventBookmarks',[...bookmarked]);if(dialog.open&&openEventKey===e.key){body.innerHTML=detailedBody(e);fillCP(e)};if(page==='home'||page==='events')render()},true);
+ document.addEventListener('click',ev=>{const btn=ev.target.closest('button[data-eventbookmark],button[data-eventcalendar]');if(!btn)return;const e=(eventData||[]).find(x=>x.key===(btn.dataset.eventbookmark||btn.dataset.eventcalendar));if(!e)return;if(btn.dataset.eventcalendar){calendar(e);return}const key=identity(e);bookmarked.has(key)?bookmarked.delete(key):bookmarked.add(key);write('pp.eventBookmarks',[...bookmarked]);if(dialog.open&&openEventKey===e.key){body.innerHTML=detailedBody(e);fillCP(e)};if(['home','events','month','raids'].includes(page))render()},true);
  async function loadRich(force=false){
   if(richBusy)return;richBusy=true;
   try{const r=await cached('pp.richEvents',RICH,30*60000,d=>!!d&&typeof d==='object'&&!Array.isArray(d)&&Object.values(d).some(Array.isArray),force);richRows=Object.values(r.data).filter(Array.isArray).flat().filter(x=>x&&typeof x.article_url==='string');richState=r.stale?'cached':'ready';richTime=r.time}
-  catch{richState='error'}finally{richBusy=false;resolveGlobal();if(['home','events'].includes(page))render();if(dialog.open&&openEventKey){const e=(eventData||[]).find(x=>x.key===openEventKey);if(e){body.innerHTML=detailedBody(e);fillCP(e)}}}
+  catch{richState='error'}finally{richBusy=false;resolveGlobal();if(['home','events','month','raids'].includes(page))render();if(dialog.open&&openEventKey){const e=(eventData||[]).find(x=>x.key===openEventKey);if(e){body.innerHTML=detailedBody(e);fillCP(e)}}}
  }
  const oldLoad=loadEvents;loadEvents=function(force=false){loadRich(force);loadNews(force);return oldLoad(force)};
 
-})();let phaseStamp='';setInterval(()=>{document.querySelectorAll('[data-count]').forEach(el=>{const prefix=el.textContent.startsWith('Ends in')?'Ends in ':'Starts in ';el.textContent=prefix+countdown(Number(el.dataset.count))});const stamp=(eventData||[]).map(phase).join();if(stamp!==phaseStamp){phaseStamp=stamp;if(page==='home'||page==='events')render()}},1000);setInterval(()=>loadEvents(),30*60000);applyChristmasTheme(christmasTheme);go(location.hash.slice(1));loadEvents();if(location.protocol==='https:'||location.hostname==='localhost'){if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+// Trainer tools share the existing event, bookmark and calendar state.
+const routes={hunt:['✦','Shundo Hunter'],raids:['⬡','Raid Hub'],month:['▦','Calendar'],trainer:['◎','Trainer'],more:['•••','More']};
+const teams=['Unassigned','Mystic','Valor','Instinct'],themes=['Dark','Light','Team','Seasonal'];
+let profile=read('pp.trainer',{}),targets=new Set(read('pp.targets',[])),theme=read('pp.style','Dark');
+let prefs=read('pp.alerts',{lead:30,start:true,end:true,news:false,system:false}),alerts=read('pp.watch',[]);
+const set=(k,v)=>write('pp.'+k,v);
+const options=(list,v)=>list.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('');
+const field=(label,control)=>`<label class="field">${label}${control}</label>`;
+const btn=(key,label,active=false)=>`<button type="button" class="chip ${active?'active':''}" data-do="${key}">${label}</button>`;
+const report=e=>`<a class="official" href="https://github.com/pulverised/pokepulse/issues/new?title=${encodeURIComponent('Data correction · '+(e?.title||'PokéPulse'))}&amp;body=${encodeURIComponent((e?.url||'')+'\nWhat needs correcting?\n\nSource for the correction\n')}" target="_blank" rel="noopener">Report incorrect information ↗</a>`;
+function paint(){
+ const festive=christmasTheme||(theme==='Seasonal'&&new Date().getMonth()===11);
+ document.documentElement.dataset.theme=festive?'christmas':theme==='Team'?profile.team||'default':theme;
+}
+const links=(keys)=>`<div class="quick">${keys.map(k=>`<button class="tile" data-go="${k}"><span>${routes[k][0]}</span>${routes[k][1]}</button>`).join('')}</div>`;
+function trainer(){
+ return intro('On this device','Trainer profile','Choose your team and personalise your dashboard.')+`
+ <div class="tile badge"><span>${esc(profile.avatar||'⚡')}</span><div><h2>${esc(profile.name||'Trainer')}</h2><p>${esc(profile.team||teams[0])} · ${profile.level?'Level '+esc(profile.level):'Level unset'}</p></div></div>
+ <div class="metrics">${[[saved.size,'Collection'],[targets.size,'Hunts'],[bookmarked.size,'Saved events']].map(([n,t])=>`<div class="tile"><b>${n}</b>${t}</div>`).join('')}</div>
+ <form class="tile" id="profile"><div class="grid">
+ ${field('Trainer name',`<input name="name" maxlength="32" value="${esc(profile.name)}" placeholder="Trainer">`)}
+ ${field('Level',`<input name="level" type="number" min="1" max="80" value="${esc(profile.level)}">`)}
+ ${field('Team','<select name="team">'+options(teams,profile.team)+'</select>')}
+ ${field('Avatar','<select name="avatar">'+options(['⚡','🔥','❄️','🌿','🌙','🐉','⭐','💧'],profile.avatar)+'</select>')}
+ ${field('Favourite Pokémon',`<input name="favourite" maxlength="45" value="${esc(profile.favourite)}" placeholder="e.g. Zorua">`)}
+ </div><button class="btn primary">Save profile</button> <button type="button" class="btn" data-go="about">Appearance</button></form>`
+}
+document.addEventListener('submit',ev=>{
+ if(ev.target.id!=='profile')return;
+ ev.preventDefault();profile=Object.fromEntries(new FormData(ev.target));set('trainer',profile);paint();render();toast('Trainer profile saved')
+});
+const leads=[15,30,60,1440],leadText=n=>n===1440?'24 hours':n===60?'1 hour':n+' minutes';
+function controls(){
+ return `<section class="tile section"><h3>Theme</h3>${field('Base appearance','<select id="styleChoice">'+options(themes,theme)+'</select>')}<p class="muted">Christmas overrides the base theme. Seasonal switches on festive colours in December. Team uses your trainer profile.</p></section>
+ <section class="tile section"><h3>Alerts & calendar</h3>${field('Remind me before the event','<select id="lead">'+leads.map(n=>`<option value="${n}" ${n===prefs.lead?'selected':''}>${leadText(n)}</option>`).join('')+'</select>')}
+ ${[['start','Starting soon'],['end','Ending soon'],['news','New announcements'],['system','Also show device notifications']].map(([k,l])=>`<label class="pref">${l}<input type="checkbox" data-pref="${k}" ${prefs[k]?'checked':''}></label>`).join('')}
+ <p class="muted">Select “Watch event” on an event. Alerts run while the app is active. Import a calendar reminder for alerts when closed. Your calendar controls delivery.</p>
+ <h4>Watched events · ${alerts.length}</h4>${alerts.map((a,i)=>`<div class="pref">${esc(a.name)}${btn('unwatch'+i,'Remove')}</div>`).join('')}</section>
+ <section class="tile section"><h3>Backup & restore</h3><p>Keep a copy of your profile, favourites, event bookmarks, watches and preferences. Restoring merges saved items and replaces settings.</p>
+ <div class="chips">${btn('export','Export backup')}${btn('import','Restore backup')}<input type="file" accept=".json" id="restore" hidden></div>${report()}</section>
+ <details class="tile section"><summary>What’s new · v0.4</summary><p>Trainer profiles, Shundo Hunter, Raid Hub, monthly calendar, personalised alerts, automatic event summaries, themes and backups.</p><p>v0.3 introduced local times, event guides and official news.</p></details>`
+}
+function toast(msg){
+ let el=$('#toasts');if(!el){el=document.createElement('div');el.id='toasts';el.role='status';document.body.append(el)}
+ if(dialog.open)dialog.insertBefore(el,body);else document.body.append(el);const line=document.createElement('button');line.textContent=msg;line.onclick=()=>line.remove();el.append(line);setTimeout(()=>line.remove(),12000)
+}
+async function notifyUser(msg){
+ toast(msg);
+ if(prefs.system&&window.Notification?.permission==='granted'){
+ try{const reg=await navigator.serviceWorker?.getRegistration();if(reg)await reg.showNotification('PokéPulse',{body:msg,icon:'icon.svg'});else new Notification('PokéPulse',{body:msg})}catch{toast('Device notifications unavailable. In-app alerts remain active.')}
+ }
+}
+function newsAlert(){
+ const latest=Object.keys(headlines)[0],prev=read('pp.latest',null);
+ if(latest){if(prev&&prev!==latest&&prefs.news)notifyUser(headlines[latest]);set('latest',latest)}
+}
+function tick(){
+ const now=Date.now();
+ for(const a of alerts){
+ const e=eventData?.find(x=>identity(x)===a.key);if(!e)continue;
+ for(const k of ['start','end']){
+ const ms=e[k]-now;
+ if(prefs[k]&&a[k]!==e[k]&&ms>0&&ms<=prefs.lead*60000&&(k==='start'||phase(e)==='live')){
+ a[k]=e[k];set('watch',alerts);notifyUser(a.name+(k==='start'?' starts in ':' ends in ')+Math.ceil(ms/60000)+' min')
+ }
+ }
+ }
+}
+function reminder(e){
+ return phase(e)==='past'?'':`<div class="chips"><button class="chip" data-watch="${esc(e.key)}">${alerts.some(a=>a.key===identity(e))?'✓ Watching · remove':'Watch event'}</button><button class="chip" data-do="configure">${leadText(prefs.lead)} before · edit</button></div>`
+}
+function exportData(){
+ const data={version:4,profile,theme,targets:[...targets],alerts,prefs,saved:[...saved],bookmarks:[...bookmarked],manual,clock,christmasTheme};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='Pokepulse-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+}
+async function restore(file){
+ if(!file)return;
+ try{
+ if(file.size>1000000)throw Error();
+ const d=JSON.parse(await file.text()),str=v=>typeof v==='string'&&v.length<500;
+ if(d.version!==4||!d.saved.every(n=>Number.isInteger(n)&&n>0)||!d.targets.every(str)||!d.bookmarks.every(str)||!d.alerts.every(a=>str(a.key)&&str(a.name))||!themes.includes(d.theme)||!leads.includes(d.prefs.lead)||!['start','end','news','system'].every(k=>typeof d.prefs[k]==='boolean')||!['h12','h23'].includes(d.clock)||!str(d.manual)||typeof d.christmasTheme!=='boolean'||!d.profile||typeof d.profile!=='object'||!Object.values(d.profile).every(str)||d.profile.team&&!teams.includes(d.profile.team))throw Error();
+ if(!confirm('Merge saved items and restore the profile and settings from this file?'))return;
+ const merge=(a,b)=>[...new Set([...a,...b])];
+ const values={saved:merge(saved,d.saved),eventBookmarks:merge(bookmarked,d.bookmarks),targets:merge(targets,d.targets),watch:[...new Map([...alerts,...d.alerts].map(a=>[a.key,a])).values()],trainer:d.profile,style:d.theme,alerts:d.prefs,zone:d.manual,clock:d.clock,christmasTheme:d.christmasTheme};
+ const before=Object.keys(values).map(k=>['pp.'+k,localStorage.getItem('pp.'+k)]);
+ try{for(const [k,v] of Object.entries(values))localStorage.setItem('pp.'+k,JSON.stringify(v))}
+ catch(err){for(const [k,v] of before)v===null?localStorage.removeItem(k):localStorage.setItem(k,v);throw err}
+ location.reload()
+ }catch{toast('Could not restore this backup. Check the file and browser storage.')}
+}
+const dayKey=n=>{const p=Object.fromEntries(zoneFormat.formatToParts(n).map(x=>[x.type,x.value]));return p.year+'-'+p.month+'-'+p.day};
+let day=dayKey(Date.now()),onlySaved=false;
+function moveMonth(delta){
+ const d=new Date(day+'T12:00Z');d.setUTCMonth(d.getUTCMonth()+delta,1);day=d.toISOString().slice(0,10);render()
+}
+const kind=e=>e.tag==='CD'?'cd':['RB','RH','RD'].includes(e.tag)?'raid':'other';
+function month(){
+ const first=new Date(day.slice(0,7)+'-01T12:00Z'),y=first.getUTCFullYear(),m=first.getUTCMonth();
+ const items=(eventData||[]).filter(e=>!onlySaved||bookmarked.has(identity(e))).map(e=>({e,start:dayKey(e.start),end:dayKey(e.end-1)}));
+ const on=k=>items.filter(i=>i.start<=k&&i.end>=k).map(i=>i.e);
+ const list=on(day),over=list.filter((e,i)=>list.some((f,j)=>i!==j&&e.start<f.end&&f.start<e.end));
+ let cells='<i></i>'.repeat((first.getUTCDay()+6)%7);
+ for(let n=1;n<=new Date(Date.UTC(y,m+1,0)).getUTCDate();n++){
+ const k=day.slice(0,8)+String(n).padStart(2,'0'),es=on(k);
+ cells+=`<button data-day="${k}" aria-label="${k}, ${es.length} events" aria-pressed="${day===k}" class="${k===dayKey(Date.now())?'today':''}">${n}<span>${[...new Set(es.map(kind))].map(c=>'<i class="'+c+'"></i>').join('')}</span></button>`
+ }
+ return intro('Your schedule','Event calendar',zoneLabel()+' · Select a date to see its events.')+`<div class="tile"><div class="sectionhead">${btn('prevMonth','←')}<h3>${first.toLocaleString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'})}</h3>${btn('nextMonth','→')}</div>
+ <div class="month">${['Mo','Tu','We','Th','Fr','Sa','Su'].map(x=>'<small>'+x+'</small>').join('')}${cells}</div>
+ <div class="legend"><i class="cd"></i>Community Day <i class="raid"></i>Raids <i class="other"></i>Other</div>
+ <div class="chips">${btn('today','Today')}${btn('savedOnly','★ Saved only',onlySaved)}${btn('list','List view')}</div></div>
+ <div class="sectionhead section"><h2>${new Date(day+'T12:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'long'})} · ${list.length}</h2></div>
+ ${over.length?'<details class="tile"><summary>Overlapping events · '+over.length+'</summary>'+over.map(e=>'<p>'+esc(eventName(e))+'</p>').join('')+'</details>':''}
+ <div class="grid section">${list.length?eventList(list):notice(eventError||(eventBusy?'Checking events…':'No matching events listed for this date.'))}</div>`
+}
+const apiKeys=['pokemon_stats','cp_multiplier','pokemon_types','weather_boosts','type_effectiveness','mega_pokemon','current_pokemon_moves','charged_moves','fast_moves'];
+let stats=[],levels={},types=new Map(),weather={},effect={},megas=[],moves=[],charged=[],fast=[],loading=false,statError='',statTime=0,stale=false,raidReady=false;
+const formKey=p=>p.pokemon_id+'-'+p.form;
+const display=p=>p.pokemon_name+(p.form==='Normal'?'':' ('+(p.pokemon_id===150&&p.form==='A'?'Armored':p.form)+')');
+const cp=(p,l)=>Math.max(10,Math.floor((p.base_attack+15)*Math.sqrt((p.base_defense+15)*(p.base_stamina+15))*levels[l]**2/10));
+const boosts=t=>Object.keys(weather).filter(k=>weather[k].some(v=>t.includes(v))).join(' · ');
+async function loadStats(force=false){
+ if(loading)return;
+ const wantRaid=page==='raids';loading=true;statError='';
+ try{
+ const results=await Promise.allSettled(apiKeys.slice(0,wantRaid?9:4).map(k=>cached('pp.'+k,'https://pogoapi.net/api/v1/'+k+'.json',86400000,d=>d&&typeof d==='object'&&Object.keys(d).length>0,force)));
+ const data=results.map(r=>r.value?.data);
+ if(!data[0]||!data[1])throw Error();
+ levels=Object.fromEntries(data[1].map(x=>[x.level,x.multiplier]));
+ if(!levels[35]||!levels[1])throw Error();
+ stats=data[0].filter(p=>Number.isFinite(cp(p,20))).sort((a,b)=>a.pokemon_id-b.pokemon_id||Number(b.form==='Normal')-Number(a.form==='Normal'));
+ types=new Map((data[2]||[]).map(p=>[formKey(p),p.type]));weather=data[3]||{};
+ if(wantRaid){effect=data[4]||{};megas=data[5]||[];moves=data[6]||[];charged=data[7]||[];fast=data[8]||[];raidReady=true}
+ statTime=Math.min(...results.filter(x=>x.value).map(x=>x.value.time));stale=results.some(r=>r.value?.stale);
+ if(results.some(x=>!x.value))statError='Some GO data is unavailable.';
+ }catch{statError='GO stats unavailable. Check your connection.'}
+ finally{loading=false;if(['hunt','raids'].includes(page))render();if(!wantRaid&&page==='raids'&&stats.length)loadStats()}
+}
+function source(){
+ return `<p class="muted source">PoGoAPI · ${loading?'Loading GO data…':statTime?(stale?'Cached · ':'Retrieved · ')+fmt(statTime):''} ${esc(statError)} ${btn('stats','Refresh')}</p>`
+}
+let selected='',term='',raidFilter='live';
+function searchResults(){
+ const q=term.toLowerCase().trim().replace(/^#/,'');
+ return q?stats.filter(p=>display(p).toLowerCase().includes(q)||String(p.pokemon_id)===q).slice(0,25).map(p=>btn('pick'+formKey(p),esc(display(p)))).join('')||'No match in GO data.':''
+}
+function hunt(){
+ const p=stats.find(x=>formKey(x)===selected)||stats.find(x=>display(x)===term)||stats.find(x=>targets.has(formKey(x)))||stats.find(x=>x.pokemon_id===570&&x.form==='Normal')||stats[0];
+ if(p)selected=formKey(p);
+ const t=types.get(selected)||[],normal=p?.form==='Normal';
+ return intro('15 / 15 / 15','Shundo Hunter','Search by name, form or Pokédex number.')+`
+ <div class="toolbar"><input id="hunter" type="search" placeholder="Find a Pokémon…" aria-label="Find a Pokémon" value="${esc(term)}"></div>
+ <div class="chips" id="matches">${searchResults()}</div>
+ ${targets.size?'<div class="chips">★ '+stats.filter(x=>targets.has(formKey(x))).map(x=>btn('pick'+formKey(x),esc(display(x)),formKey(x)===selected)).join('')+'</div>':''}
+ ${p?`<section class="tile hunt"><div class="eyebrow">#${p.pokemon_id} · ${esc(t.join(' / '))}</div><h2>${esc(display(p))}</h2>
+ ${normal?`<div class="pair">${['Normal','Shiny'].map((l,i)=>`<div><img src="${ART}${i?'shiny/':''}${p.pokemon_id}.png" alt="${l}" onerror="this.replaceWith('Art unavailable')"><small>${l}</small></div>`).join('')}</div><p class="muted">Artwork comparison only. Shiny availability varies by event.</p>`:'<p>Form-specific art unavailable.</p>'}
+ <p>Weather · ${esc(boosts(t)||'Unlisted')}</p><div class="chips">${btn('target',targets.has(selected)?'★ Remove target':'☆ Save hunting target')}${btn('dex'+p.pokemon_id,'Pokédex →')}</div></section>
+ <div class="metrics cpstats">${[[15,'Field research'],[20,'Egg / raid'],[25,'Boosted raid'],[30,'Wild max'],[35,'Boosted wild max']].map(([l,n])=>`<div class="tile">${n}<b>${cp(p,l)}</b>CP · Lv ${l}</div>`).join('')}</div>
+ <section class="tile"><h3>Check an encounter</h3><div class="toolbar"><input type="number" min="10" id="checkcp" placeholder="Enter CP" aria-label="Encounter CP"><select id="method" aria-label="Encounter type">${options(['Wild','Boosted wild','Research','Egg','Raid','Boosted raid'])}</select></div>
+ <b id="answer" role="status"></b><p class="muted">Standard encounter levels at full caps. A match is a possible hundo. Check the in-game appraisal and shiny symbol to confirm a shundo.</p>
+ <details><summary>All perfect wild CP values</summary><div class="cpgrid">${Array.from({length:35},(_,i)=>'<span>Lv '+(i+1)+' · <b>'+cp(p,i+1)+'</b></span>').join('')}</div></details></section>`:''}${source()}`
+}
+function checkCP(){
+ const p=stats.find(x=>formKey(x)===selected),v=Number($('#checkcp').value),i=$('#method').selectedIndex;
+ const found=Object.keys(levels).map(Number).filter(l=>Number.isInteger(l)&&(i<2?l>=1+5*i&&l<=30+5*i:l===[0,0,15,20,20,25][i])&&cp(p,l)===v);
+ $('#answer').textContent=!v?'':found.length?'Possible 100% IV · Lv '+found.join(', '):'No perfect match for this encounter type.'
+}
+function weaknesses(t){return Object.keys(effect).map(k=>[k,t.reduce((n,v)=>n*(effect[k][v]||1),1)]).filter(x=>x[1]>1).sort((a,b)=>b[1]-a[1])}
+function counters(w){
+ if(!w.length||!moves.length)return '';
+ const best=w.filter(x=>x[1]===w[0][1]).map(x=>x[0]),pool=new Map();
+ for(const m of moves){
+ if(m.form!=='Normal')continue;
+ const t=types.get(formKey(m))||[];
+ for(const k of best){
+ if(!t.includes(k))continue;
+ const f=fast.find(x=>x.type===k&&m.fast_moves.includes(x.name)),c=charged.find(x=>x.type===k&&m.charged_moves.includes(x.name));
+ if(f&&c)pool.set(formKey(m),[m.pokemon_name,f.name,c.name])
+ }
+ }
+ const top=stats.filter(x=>pool.has(formKey(x))).sort((a,b)=>b.base_attack-a.base_attack).slice(0,3);
+ return top.length?'<details><summary>Counter picks</summary>'+top.map(p=>{const [n,f,c]=pool.get(formKey(p));return '<p><b>'+esc(n)+'</b> · '+esc(f+' + '+c)+'</p>'}).join('')+'<p class="muted">Ranked by base Attack among normal forms with both moves matching a strongest weakness and their own type. No battle simulation.</p></details>':''
+}
+function raidBoss(m,e){
+ const name=m.name,mega=name.startsWith('Mega '),clone=guide(e)?.raid;
+ const p=stats.find(x=>display(x)===name.replace(/^Mega |^Shadow /,'').replace('Armored Mewtwo','Mewtwo (Armored)'));
+ const baseTypes=p&&types.get(formKey(p)),t=mega?megas.find(x=>x.mega_name===name)?.type||(name==='Mega Skarmory'?['Steel','Flying']:null):baseTypes;
+ const w=t?weaknesses(t):[];
+ const tier=clone?(name==='Armored Mewtwo'?'5★':name==='Pikachu'?'1★':'3★'):mega?'Mega':/5-star/i.test(e.title)?'5★':/shadow/i.test(e.title)?'Shadow':'Raid';
+ return `<div class="boss"><div class="badge">${safe(m.asset_url)?`<img width="76" height="76" loading="lazy" src="${safe(m.asset_url)}" alt="" onerror="this.hidden=true">`:''}<div><div class="eyebrow">${tier} · ${esc(t?.join(' / ')||'Types pending')}</div><h3>${clone&&name!=='Armored Mewtwo'?'Clone ':''}${esc(name)}</h3><small>${clone?'Shiny unavailable':m.shiny_available===true?'✦ Shiny possible':'Shiny unconfirmed'}</small></div></div>
+ ${p?`<p>Perfect catch · <b>${cp(p,20)} CP</b> / boosted <b>${cp(p,25)} CP</b></p><p class="muted">${esc(boosts(baseTypes||[]))}</p>`:''}
+ ${w.length?'<p>Weak to '+w.map(([k,n])=>esc(k)+' ×'+Number(n.toFixed(2))).join(' · ')+'</p>':''}${counters(w)}</div>`
+}
+function raids(){
+ const list=eventsFor(raidFilter).filter(e=>['RB','RD','RH'].includes(e.tag));
+ return intro('Rotation tracker','Raid Hub','Dated raid listings · '+zoneLabel()+'. Local gym availability can vary.')+
+ '<div class="chips">'+btn('live','Current',raidFilter==='live')+btn('upcoming','Upcoming',raidFilter==='upcoming')+'</div>'+
+ (list.length?'<div class="grid">'+list.map(e=>{
+ const bosses=mons(e).find(([k])=>k==='raids')?.[1]||[];
+ return `<article class="tile"><div class="eyebrow">${stateLabel(e)} · ${countdownBox(e)}</div><h3>${esc(eventName(e))}</h3><p>${fmt(e.start)} – ${fmt(e.end)}</p>${bosses.map(m=>raidBoss(m,e)).join('')||'<p class="muted">Stay tuned for boss details.</p>'}<button class="btn" data-event="${esc(e.key)}">Event guide →</button></article>`
+ }).join('')+'</div>':notice(eventError||(eventBusy?'Checking schedule…':'No matching raids listed.')))+source()+footer()
+}
+function autoGuide(e){
+ const groups=mons(e),b=bonuses(e);
+ if(!match(e)||(!groups.length&&!b.length))return '';
+ const plan=groups.map(([k,v])=>[labels[k]||title(k),v.length]).filter(x=>x[1]);
+ return `<div class="ev-section"><h3>At a glance</h3><p>${[...(b.length?[b.length+' listed bonuses']:[]),...plan.map(([k,n])=>esc(k)+' · '+n)].join('  /  ')}</p>
+ ${groups.find(([k])=>k==='raids')?btn('raidLink','Open Raid Hub'):''}
+ <div class="chips">${[...new Set(groups.flatMap(([,v])=>v.map(x=>x.name)))].slice(0,5).map(n=>`<button class="chip" data-hunt="${esc(n)}">Check CP · ${esc(n)}</button>`).join('')}</div><small>Compiled from the matched Leek Duck listing.</small></div>`
+}
+const extraPages={hunt,trainer,month,raids,more:()=>intro('PokéPulse','More','Tools, collection and preferences')+links(['month','trainer'])+['news','dex','saved','about'].map((k,i)=>`<button class="tile headline section" data-go="${k}">${['Official news','Pokédex','Collection','Settings'][i]} →</button>`).join('')};
+for(const [k,[icon,label]] of Object.entries(routes)){
+ const b=document.createElement('button');b.dataset.page=k;b.innerHTML='<span>'+icon+'</span> '+label;$('nav').insertBefore(b,$('nav [data-page="news"]'))
+}
+const prevRender=render;
+render=function(){
+ if(extraPages[page]){main.innerHTML=extraPages[page]();status()}
+ else{prevRender();
+ if(page==='home'){
+ const introEl=main.querySelector('.intro');
+ if(profile.name)introEl.querySelector('h1').textContent='Welcome, '+profile.name;
+ if(profile.favourite)introEl.querySelector('p').textContent='Favourite Pokémon · '+profile.favourite;
+ introEl.insertAdjacentHTML('afterend',links(['hunt','raids','month','trainer']))
+ }
+ if(page==='about')main.querySelector('.intro + .tile').insertAdjacentHTML('afterend',controls());
+ if(page==='events')main.querySelector('.toolbar').insertAdjacentHTML('beforeend','<button class="btn" data-go="month">Month view</button>');
+ }
+};
+const oldGo=go;
+go=function(p){oldGo(p);if((page==='hunt'&&!stats.length)||(page==='raids'&&!raidReady))loadStats()};
+document.addEventListener('input',e=>{
+ if(e.target.id==='hunter'){term=e.target.value;$('#matches').innerHTML=searchResults()}
+ if(e.target.id==='checkcp')checkCP()
+});
+document.addEventListener('change',async e=>{
+ const t=e.target,k=t.dataset.pref;
+ if(t.id==='method')checkCP();
+ if(t.id==='restore')restore(t.files[0]);
+ if(t.id==='styleChoice'){theme=t.value;set('style',theme);paint()}
+ if(t.id==='christmas-theme')paint();
+ if(t.id==='lead'){prefs.lead=Number(t.value);set('alerts',prefs)}
+ if(k){
+ if(k==='system'&&t.checked){
+ try{if(await Notification.requestPermission()!=='granted')throw Error()}catch{t.checked=false;toast('Device alerts unavailable. Try the installed app or use calendar reminders.')}
+ }
+ prefs[k]=t.checked;set('alerts',prefs)
+ }
+});
+document.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ const {do:k,day:d,watch,hunt:h}=b.dataset;
+ if(d){day=d;render()}
+ if(watch){
+ const e=eventData.find(x=>x.key===watch),key=identity(e);
+ alerts=alerts.some(a=>a.key===key)?alerts.filter(a=>a.key!==key):alerts.concat({key,name:eventName(e)});
+ set('watch',alerts);showEvent(watch);tick()
+ }
+ if(h){dialog.close();term=h.replace(/^Mega |^Shadow /,'').replace('Armored Mewtwo','Mewtwo (Armored)');selected=formKey(stats.find(p=>display(p)===term)||{});navigate('hunt')}
+ if(!k)return;
+ if(k.startsWith('unwatch')){alerts.splice(Number(k.slice(7)),1);set('watch',alerts);render();return}
+ if(k.startsWith('pick')){selected=k.slice(4);term='';render();return}
+ if(k.startsWith('dex')){showMon(Number(k.slice(3)));return}
+ switch(k){
+ case 'stats':loadStats(true);break;
+ case 'target':targets.has(selected)?targets.delete(selected):targets.add(selected);set('targets',[...targets]);render();break;
+ case 'live':case 'upcoming':raidFilter=k;render();break;
+ case 'raidLink':dialog.close();raidFilter=phase(eventData.find(e=>e.key===openEventKey))==='upcoming'?'upcoming':'live';navigate('raids');break;
+ case 'configure':dialog.close();navigate('about');break;
+ case 'export':exportData();break;
+ case 'import':$('#restore').click();break;
+ case 'prevMonth':moveMonth(-1);break;
+ case 'nextMonth':moveMonth(1);break;
+ case 'savedOnly':onlySaved=!onlySaved;render();break;
+ case 'today':day=dayKey(Date.now());render();break;
+ case 'list':filter=onlySaved?'bookmarks':'all';category='all';navigate('events');break;
+ }
+});
+window.trainerApp={paint,newsAlert,tick};
+setInterval(tick,15000);
+})();let phaseStamp='';setInterval(()=>{document.querySelectorAll('[data-count]').forEach(el=>{const prefix=el.textContent.startsWith('Ends in')?'Ends in ':'Starts in ';el.textContent=prefix+countdown(Number(el.dataset.count))});const stamp=(eventData||[]).map(phase).join();if(stamp!==phaseStamp){phaseStamp=stamp;if(['home','events','month','raids'].includes(page))render()}},1000);setInterval(()=>loadEvents(),30*60000);applyChristmasTheme(christmasTheme);trainerApp.paint();go(location.hash.slice(1));loadEvents();if(location.protocol==='https:'||location.hostname==='localhost'){if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script></body></html>
