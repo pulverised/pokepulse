@@ -1,4 +1,4 @@
-# PokéPulse v0.5
+# PokéPulse v0.6
 Unofficial Pokémon GO companion. Schedule: lily dex / GO Calendar. Extended details: Leak Duck API (Leek Duck). Pokémon species and main-series stats: PokéAPI. Event details are matched by article URL and date; missing details are not inferred. Bookmarks and collection are local. Calendar export includes a configurable reminder; notification delivery depends on the calendar app. Pokémon IP belongs to its owners.
 
 ## v0.3 · 15 December 2026
@@ -22,3 +22,11 @@ Unofficial Pokémon GO companion. Schedule: lily dex / GO Calendar. Extended det
 - Shundo Hunter follows matched active event targets, preserves manual selections and offers event filters, countdowns and source-based shiny indicators. Schedules describe listed events and do not guarantee local availability.
 - Stardust Planner stores a manually entered balance, savings goal and upgrade plans on this device. Power-up costs use the standard half-level table from PoGoAPI. Eternatus is excluded. The catch calculator defaults to a base of 100. Set special species rewards manually. Automatic bonuses require an unambiguous general catch multiplier from a matched active listing. Estimates assume unchanged conditions.
 - Backups include planner data and accept v0.4 exports. Restore the v0.4 files from 4999aac06360ee3e807b55c0106e6dcbbd7146a9 for rollback.
+
+## v0.6 · 16 December 2026
+
+- The wider desktop layout activates at 1200 CSS pixels with a fine pointer and hover. It adds three-column event cards, mouse controls for carousels and side-by-side Shundo Hunter and Stardust tools. Phone and touch-tablet navigation stays unchanged.
+- [Legal & Information](https://pulverised.github.io/pokepulse/#info) in Settings covers device storage, network requests, terms, sources, attribution and public GitHub reporting. Avoid adding private details to public reports.
+- Duplicate requests now share one operation. Failed reads retry once on transient errors, fall back to cached data where available and refresh when connectivity returns. The installed web app keeps its core files and up to 50 cached artwork requests. Offline availability depends on prior successful loading and device storage.
+- Less background work while hidden, grouped dashboard redraws and deferred artwork decoding. Personal data and backup formats remain compatible with v0.5.
+- Rollback by restoring index.html, sw.js and README.md from backup/pre-v0.6 at 7a2d83d3c08959e4afddcbcfba9b9084429d5e87. Leave news.json intact so newer announcements are preserved.

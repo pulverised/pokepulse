@@ -1,21 +1,57 @@
-const CACHE='pokepulse-v5';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./index.html','./manifest.webmanifest','./icon.svg','./volt-180.png','./volt-192.png','./volt-512.png','./news.json'])).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('pokepulse-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.mode==='navigate')e.respondWith(fetch(e.request).catch(()=>caches.match('./index.html')));else if(e.request.method==='GET'&&new URL(e.request.url).origin===self.location.origin)e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)));});
-const ART_CACHE='pokepulse-v5-art';
-self.addEventListener('fetch',e=>{
- const url=new URL(e.request.url);
- if(e.request.method!=='GET'||e.request.destination!=='image'||!['cdn.leekduck.com','raw.githubusercontent.com'].includes(url.hostname)||url.protocol!=='https:')return;
- e.respondWith((async()=>{
+const CACHE='pokepulse-v6', ART_CACHE='pokepulse-v5-art';
+const assets=['index.html','manifest.webmanifest','icon.svg','volt-180.png','volt-192.png','volt-512.png','news.json'];
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+ const cache=await caches.open(CACHE);
+ await cache.addAll(assets.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})));
+ await self.skipWaiting()
+})()));
+self.addEventListener('activate',e=>e.waitUntil((async()=>{
+ // Reuse the existing capped artwork cache during upgrades.
+ await Promise.all((await caches.keys()).filter(k=>k.startsWith('pokepulse-')&&![CACHE,ART_CACHE].includes(k)).map(k=>caches.delete(k)));
+ await self.clients.claim()
+})()));
+let writes=Promise.resolve();
+async function imageResponse(request){
  const cache=await caches.open(ART_CACHE);
- const hit=await cache.match(e.request);
+ const hit=await cache.match(request);
  if(hit)return hit;
- const res=await fetch(e.request);
- if(res.ok||res.type==='opaque'){
  try{
- await cache.put(e.request,res.clone());
- const keys=await cache.keys();
- await Promise.all(keys.slice(0,Math.max(0,keys.length-50)).map(k=>cache.delete(k)))
- }catch{}
+  const res=await fetch(request);
+  if(res.ok||res.type==='opaque'){
+   const copy=res.clone();
+   writes=writes.then(async()=>{
+    await cache.put(request,copy);
+    const keys=await cache.keys();
+    await Promise.all(keys.slice(0,-50).map(k=>cache.delete(k)))
+   }).catch(()=>{});
+   await writes
+  }
+  return res
+ }catch(err){
+  throw err
  }
- return res
+}
+self.addEventListener('fetch',e=>{
+ const req=e.request,url=new URL(req.url);
+ if(req.method!=='GET')return;
+ if(req.destination==='image'&&url.protocol==='https:'&&['cdn.leekduck.com','raw.githubusercontent.com'].includes(url.hostname)){
+  e.respondWith(imageResponse(req));return
+ }
+ if(!url.href.startsWith(self.registration.scope))return;
+ const path=url.pathname.slice(new URL(self.registration.scope).pathname.length);
+ if(req.mode==='navigate'&&(path===''||path==='index.html')){
+  e.respondWith((async()=>{
+   const fallback=await caches.match(new URL('index.html',self.registration.scope).href,{cacheName:CACHE});
+   try{
+    const res=await fetch(req,typeof AbortSignal.timeout==='function'?{signal:AbortSignal.timeout(4500)}:{});
+    return res.status>=500&&fallback?fallback:res
+   }catch{return fallback||Response.error()}
+  })());return
+ }
+ if(assets.includes(path))e.respondWith((async()=>{
+  const cached=await caches.match(req,{cacheName:CACHE,ignoreSearch:true});
+  if(cached&&path!=='news.json')return cached;
+  try{const response=await fetch(req);return response.ok?response:cached||response}catch{return cached||Response.error()}
  })())
 });
 self.addEventListener('notificationclick',e=>{
