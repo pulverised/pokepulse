@@ -1,4 +1,4 @@
-# PokéPulse v0.4
+# PokéPulse v0.5
 Unofficial Pokémon GO companion. Schedule: lily dex / GO Calendar. Extended details: Leak Duck API (Leek Duck). Pokémon species and main-series stats: PokéAPI. Event details are matched by article URL and date; missing details are not inferred. Bookmarks and collection are local. Calendar export includes a configurable reminder; notification delivery depends on the calendar app. Pokémon IP belongs to its owners.
 
 ## v0.3 · 15 December 2026
@@ -15,3 +15,10 @@ Unofficial Pokémon GO companion. Schedule: lily dex / GO Calendar. Extended det
 - Monthly calendar with filtered bookmarks, overlaps, watched events, start/end and news alerts, plus 15/30/60/1440 minute calendar alarms. Alerts require the app running. Background push is not included.
 - Trainer profile, team colours, light and seasonal themes, automatic guide summaries, data correction links, local JSON backup/restore and capped artwork caching. Phone users can find Settings, Pokédex, News and Collection under More.
 - Rollback by restoring index.html, sw.js and README.md from 50f7cc1a1492db47669293959471648cefc92b89. Existing v0.3 storage keys are retained.
+
+## v0.5 · 16 December 2026
+
+- Volt branding across the header, launch screen, favicon and installation icons. Seasonal mode decorates the header by month.
+- Shundo Hunter follows matched active event targets, preserves manual selections and offers event filters, countdowns and source-based shiny indicators. Schedules describe listed events and do not guarantee local availability.
+- Stardust Planner stores a manually entered balance, savings goal and upgrade plans on this device. Power-up costs use the standard half-level table from PoGoAPI. Eternatus is excluded. The catch calculator defaults to a base of 100. Set special species rewards manually. Automatic bonuses require an unambiguous general catch multiplier from a matched active listing. Estimates assume unchanged conditions.
+- Backups include planner data and accept v0.4 exports. Restore the v0.4 files from 4999aac06360ee3e807b55c0106e6dcbbd7146a9 for rollback.

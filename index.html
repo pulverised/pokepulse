@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101522"><title>PokéPulse — Trainer companion</title><link rel="manifest" href="manifest.webmanifest"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101522"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="volt-180.png"><title>PokéPulse — Trainer companion</title><link rel="manifest" href="manifest.webmanifest"><style>
 :root{color-scheme:dark;--bg:#0d111b;--panel:#171e2d;--line:#293346;--muted:#a0acc1;--accent:#ff6b78;--mint:#5ce5ba}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0,#20253c 0,transparent 40%),var(--bg);color:#f5f7ff;font:15px/1.5 system-ui,sans-serif}button,input,select{font:inherit}button{cursor:pointer;color:inherit}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--mint);outline-offset:3px}a{color:var(--mint)}header{position:sticky;top:0;z-index:3;background:#101522ed;backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}.head{max-width:1120px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:22px;letter-spacing:-1px}.logo{display:grid;place-items:center;width:37px;height:37px;background:#ff6b78;border-radius:12px;color:#111522;font-size:26px;font-weight:900}.brand small{display:block;font-size:9px;color:var(--muted);letter-spacing:2px;font-weight:700}.status{font-size:12px;color:var(--muted);text-align:right}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#929cae;margin-right:6px}.dot.ok{background:var(--mint)}.shell{max-width:1120px;margin:auto;display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;padding:28px 22px 90px}nav{display:flex;flex-direction:column;gap:8px;position:sticky;top:100px;align-self:start}nav button{background:transparent;border:0;text-align:left;color:var(--muted);padding:13px 15px;border-radius:12px;font-weight:700}nav button.active{background:#252d40;color:#fff;box-shadow:inset 3px 0 var(--accent)}nav span{display:inline-block;width:26px}.eyebrow{font-size:11px;letter-spacing:2px;font-weight:800;color:var(--mint);text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,5vw,42px);line-height:1.15;letter-spacing:-1.5px}h2{font-size:21px;letter-spacing:-.5px}h3{font-size:16px;line-height:1.25}.muted{color:var(--muted)}.intro{margin-bottom:22px}.intro p{margin-top:8px}.hero{position:relative;overflow:hidden;min-height:220px;background:linear-gradient(115deg,#28344c,#24243b 55%,#54334d);border:1px solid #49516a;border-radius:24px;padding:25px;display:flex;flex-direction:column;justify-content:center;isolation:isolate}.hero:after{content:'';position:absolute;right:-35px;top:-80px;width:330px;height:330px;border:45px solid #ffffff0a;border-radius:50%;z-index:-1}.hero h2{font-size:clamp(23px,4vw,35px);max-width:560px;margin:9px 0}.hero .muted{max-width:500px}.hero .count{font-size:24px;font-weight:850;color:var(--mint);margin:12px 0}.hero button{align-self:start}.btn{border:1px solid var(--line);border-radius:10px;background:#232d40;padding:9px 14px;font-weight:700}.btn.primary{background:var(--accent);border-color:transparent;color:#151722}.btn:disabled{opacity:.4;cursor:default}.section{margin-top:28px}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 13px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tile{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:17px;text-align:left;min-width:0}.tile.action:hover,.pokemon:hover{border-color:var(--accent)}.tile .symbol{font-size:24px;display:block;margin-bottom:9px}.tile p{font-size:13px;margin-top:5px}.event{padding:0;overflow:hidden;display:flex;flex-direction:column}.event img{width:100%;aspect-ratio:2.7;object-fit:cover;background:#242f44}.event .inside{padding:15px;display:grid;gap:9px;flex:1}.tag{font-size:10px;letter-spacing:1px;font-weight:850;color:var(--mint);text-transform:uppercase}.tag.up{color:#fbc484}.event .date{font-size:12px;color:var(--muted)}.event .btn{margin-top:auto;align-self:start}.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:15px 0}.toolbar input,.toolbar select{background:var(--panel);border:1px solid var(--line);color:inherit;border-radius:12px;padding:12px;min-width:0}.toolbar input{flex:1;min-width:145px}.chips{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0 18px}.chip{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:30px;padding:7px 13px;font-size:13px}.chip.active{background:#364057;color:white;border-color:#56627b}.dexgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}.pokemon{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px 7px;text-align:center;min-width:0}.pokemon img{display:block;width:100%;max-width:110px;aspect-ratio:1;object-fit:contain;margin:auto}.pokemon strong{display:block;overflow-wrap:anywhere;text-transform:capitalize}.pokemon .num{font-size:11px;color:var(--muted)}.pokemon .star{position:absolute;top:6px;right:8px;color:#ffd278}.notice{border:1px dashed #46516a;background:#171e2d;border-radius:14px;padding:20px;color:var(--muted)}.notice strong{color:white}.notice .btn{margin-top:10px}.pager{display:flex;align-items:center;justify-content:center;gap:12px;margin:20px 0}.source{font-size:11px;color:var(--muted);margin:30px 0 0;line-height:1.7}.source a{color:inherit}dialog{background:#1b2333;color:#fff;border:1px solid #46516a;border-radius:22px;padding:23px;width:min(550px,calc(100% - 28px));max-height:85vh;overflow:auto}dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}.close{float:right;border:0;background:#313b50;border-radius:50%;width:34px;height:34px;font-size:20px}.detailimg{width:100%;max-height:240px;object-fit:contain;margin:12px 0}.types{display:flex;gap:7px;flex-wrap:wrap}.type{background:#35445b;padding:4px 10px;border-radius:7px;text-transform:capitalize}.bar{display:grid;grid-template-columns:105px 1fr 35px;gap:8px;align-items:center;font-size:12px;margin:8px 0}.track{height:7px;background:#354057;border-radius:10px;overflow:hidden}.fill{height:100%;background:var(--mint)}.desc{white-space:pre-line;overflow-wrap:anywhere}.empty{grid-column:1/-1}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:17px 0}.metric{background:#121925;border-radius:12px;padding:11px;text-align:center}.metric b{display:block;font-size:19px}.metric small{color:var(--muted)}@media(max-width:700px){.head{padding:12px 15px}.shell{display:block;padding:20px 14px 100px}nav{position:fixed;bottom:0;left:0;right:0;top:auto;z-index:4;flex-direction:row;justify-content:space-around;background:#121827f5;border-top:1px solid var(--line);padding:7px 5px calc(7px + env(safe-area-inset-bottom));backdrop-filter:blur(15px);gap:2px}nav button{flex:1;text-align:center;font-size:11px;padding:8px 3px}nav span{display:block;width:auto;font-size:20px}nav button.active{box-shadow:none}.grid{gap:10px}.hero{padding:19px;min-height:205px}.event .inside{padding:12px}.event h3{font-size:15px}.dexgrid{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}}@media(max-width:350px){.grid{grid-template-columns:1fr}}
 .ev-kicker{display:flex;gap:7px;flex-wrap:wrap;align-items:center;color:var(--mint);font-size:11px;font-weight:750;letter-spacing:.06em;text-transform:uppercase}.ev-pill{border-radius:100px;padding:4px 8px;font-size:10px;letter-spacing:0;background:#30394b;color:#c7d1e4;white-space:nowrap}.ev-pill.live{background:#163e36;color:#83edc9}.ev-pill.upcoming{background:#39334d;color:#e0c7ff}.ev-title{font-size:clamp(23px,5vw,33px);line-height:1.2;margin:12px 40px 16px 0;overflow-wrap:anywhere}.ev-banner{width:100%;max-height:280px;object-fit:contain;border-radius:12px;background:#101522}.ev-timer{background:#132c2b;color:var(--mint);padding:15px;border:1px solid #2d514a;border-radius:12px;margin:15px 0;font-size:17px;font-weight:700}.ev-progress{height:5px;background:#314842;margin-top:10px;border-radius:8px;overflow:hidden}.ev-progress i{display:block;height:100%;background:var(--mint)}.ev-section{border-top:1px solid var(--line);padding-top:17px;margin-top:18px}.ev-section h3{margin:0 0 12px;font-size:17px}.ev-facts{display:grid;grid-template-columns:1fr 1fr;gap:9px}.ev-facts>div{background:#111826;border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px;min-width:0}.ev-facts small{color:var(--muted);font-size:10px;letter-spacing:.07em}.ev-facts b{font-size:13px;line-height:1.5}.ev-description{white-space:pre-wrap;font-size:14px;line-height:1.65;overflow-wrap:anywhere}.ev-bonuses{display:grid;gap:8px}.ev-bonuses>div{display:flex;gap:10px;background:#192d2d;border:1px solid #2f4945;padding:11px;border-radius:10px;font-size:14px;line-height:1.45}.ev-bonuses span{color:var(--mint)}.ev-mons{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px}.ev-mon{min-width:0;text-align:center;background:#111826;border:1px solid var(--line);border-radius:10px;padding:8px;display:flex;align-items:center;flex-direction:column;gap:5px}.ev-mon img{width:60px;height:60px;object-fit:contain}.ev-mon b{font-size:12px;overflow-wrap:anywhere}.ev-shiny{color:#f8d994;font-size:10px}.ev-muted,.ev-source p,.ev-empty p{font-size:12px;line-height:1.55;color:var(--muted);margin:8px 0}.ev-empty{background:#121a29;border:1px dashed #39455b;padding:14px;border-radius:10px}.ev-actions,.ev-card-actions{display:flex;gap:8px;flex-wrap:wrap}.ev-actions .btn{flex:1;min-width:120px}.ev-card .inside{display:flex;flex-direction:column;gap:9px;flex:1}.ev-card{display:flex;flex-direction:column}.ev-card h3{margin:0;overflow-wrap:anywhere}.ev-card-highlights{display:grid;gap:5px;font-size:12px;line-height:1.4;color:#b7e8d6}.ev-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font-size:12px;color:var(--muted);line-height:1.4;margin:0}.ev-card-timer{margin-top:auto;font-size:12px;color:var(--mint)}.ev-card-actions{flex-wrap:nowrap}.ev-card-actions .btn:first-child{flex:1;min-width:0;font-size:12px;padding:9px 5px}.ev-card-actions .ev-star{flex:none;padding:8px 10px;color:#f8d994}.ev-source a{font-size:14px}#detail{max-height:86dvh;overflow-y:auto;overscroll-behavior:contain}@media(max-width:420px){.ev-facts b{font-size:12px}.ev-kicker{font-size:10px}.ev-card .inside{padding:11px}.ev-card .date{font-size:11px}}
 
@@ -97,7 +97,29 @@ summary{cursor:pointer;padding:10px 0;font-weight:700}
 [data-theme=Light] .hero .count{color:#006856}
 @media(max-width:360px){.quick button{padding:10px 5px}.quick span{font-size:13px}.tile{padding:12px}.spot img{margin:-12px -12px 12px;width:calc(100% + 24px)}}
 dialog #toasts{position:static;transform:none;width:100%;clear:both}dialog #toasts button{margin:6px 0}
-</style></head><body><header><div class="head"><div class="brand"><div class="logo">ϟ</div><div>PokéPulse<small>TRAINER COMPANION</small></div></div><div class="status" id="status"><i class="dot"></i>Connecting…</div></div></header><div class="shell"><nav aria-label="Main navigation"><button data-page="home"><span>⌂</span> Home</button><button data-page="events"><span>▣</span> Events</button><button data-page="news"><span>◈</span> News</button><button data-page="dex"><span>◉</span> Pokédex</button><button data-page="saved"><span>☆</span> Collection</button><button data-page="about"><span>⚙</span> Settings</button></nav><main id="main" aria-live="polite"></main></div><dialog id="detail"><button class="close" aria-label="Close">×</button><div id="detailbody"></div></dialog><script>
+.logo img{width:100%;height:100%;border-radius:10px}
+#splash{position:fixed;inset:0;z-index:20;background:#0d111b;color:white;display:grid;place-content:center;justify-items:center;font-weight:850;font-size:26px;gap:15px;pointer-events:none;animation:fadeVolt .22s .32s forwards}
+#splash img{width:84px}
+@keyframes fadeVolt{to{opacity:0;visibility:hidden}}
+@media(prefers-reduced-motion:reduce){#splash{display:none}}
+.vault,.estimate{background:radial-gradient(ellipse at 95% 15%,#8264f638,transparent 70%),var(--panel)}
+.vault h2,.estimate h2{font-size:clamp(22px,4vw,32px);margin:6px 0;color:var(--mint)}
+.vault progress{width:100%;height:10px;accent-color:var(--accent)}
+.estimate{padding:16px;border-radius:14px;margin-top:12px}
+#farm p,#upgrade p,.liveHunt p{margin:10px 0}
+#quote .tile{overflow-wrap:anywhere}
+#quote .tile b{font-size:clamp(16px,3vw,22px)}
+.liveHunt select{background:var(--bg);color:inherit;width:100%;padding:10px;border-radius:10px;border:1px solid var(--line)}
+.huntStrip{display:flex;gap:10px;margin-top:12px;overflow-x:auto;scroll-snap-type:x proximity}
+.huntStrip button{display:grid;gap:4px;padding:12px;background:var(--bg);flex:0 0 min(80%,220px);scroll-snap-align:start}
+.huntStrip b{font-size:17px}
+.huntStrip small{color:var(--muted)}
+.huntStrip small[data-count]{color:var(--mint)}
+.huntStrip button[aria-pressed=true]{border-color:var(--mint)}
+.quick [data-go=dust]{grid-column:1/-1;display:flex;align-items:center;gap:10px}
+.quick [data-go=dust] span{margin:0}
+@media(max-width:700px){nav [data-page=dust]{display:none}}
+[data-theme=Seasonal] .logo{position:relative}[data-theme=Seasonal] .logo:after{content:attr(data-season);position:absolute;right:-6px;top:-7px;font-size:16px}#plannerStatus:not(:empty){position:fixed;z-index:5;right:12px;bottom:105px;padding:9px 14px;background:var(--mint);color:var(--bg);border-radius:12px;pointer-events:none}</style></head><body><div id="splash" aria-hidden="true"><img src="icon.svg" alt="">PokéPulse</div><header><div class="head"><div class="brand"><div class="logo"><img src="icon.svg" alt=""></div><div>PokéPulse<small>TRAINER COMPANION</small></div></div><div class="status" id="status"><i class="dot"></i>Connecting…</div></div></header><div class="shell"><nav aria-label="Main navigation"><button data-page="home"><span>⌂</span> Home</button><button data-page="events"><span>▣</span> Events</button><button data-page="news"><span>◈</span> News</button><button data-page="dex"><span>◉</span> Pokédex</button><button data-page="saved"><span>☆</span> Collection</button><button data-page="about"><span>⚙</span> Settings</button></nav><main id="main" aria-live="polite"></main></div><dialog id="detail"><button class="close" aria-label="Close">×</button><div id="detailbody"></div></dialog><script>
 'use strict';const $=s=>document.querySelector(s),main=$('#main'),dialog=$('#detail'),body=$('#detailbody');const API='https://mknepprath.github.io/lily-dex-api/events.json', POKE='https://pokeapi.co/api/v2/', ART='https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/';const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const title=x=>String(x??'').replace(/-/g,' ').replace(/\b\w/g,c=>c.toUpperCase());const safe=u=>{try{const p=new URL(u);return p.protocol==='https:'?esc(p.href):''}catch{return ''}};const read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},write=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};let saved=new Set(read('pp.saved',[])),eventData=null,dexData=null,eventError='',dexError='',eventBusy=false,dexBusy=false,eventTime=0,page='home',filter='all',category='all',query='',dexPage=0,modalSeq=0;const PAGE_SIZE=36;const tags={CD:'Community Day',RB:'Raid Boss',RH:'Raid Hour',SH:'Spotlight Hour',MM:'Max Monday',MB:'Max Battle',GBL:'GO Battle League',E:'Event',R:'Research',RD:'Research Day',GP:'GO Party',PGF:'GO Fest'};
 async function fetchJSON(url){const c=new AbortController(),t=setTimeout(()=>c.abort(),18000);try{const r=await fetch(url,{signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return await r.json()}finally{clearTimeout(t)}}
 async function cached(key,url,ttl,validate,force=false){const old=read(key,null);if(!force&&old&&Date.now()-old.time<ttl&&validate(old.data))return {...old,stale:false};try{const data=await fetchJSON(url);if(!validate(data))throw Error('Unexpected API response');const item={time:Date.now(),data};write(key,item);return {...item,stale:false}}catch(e){if(old&&validate(old.data))return {...old,stale:true};throw e}}
@@ -184,10 +206,10 @@ async function loadEvents(force=false){if(eventBusy)return;eventBusy=true;eventE
  const g=guide(e);
  if(g?.name){e.pokemonDexNrs=[...new Set([g.id,...(e.pokemonDexNrs||[])])];if(g.id===935){e.title='Charcadet Community Day';if(!e.imageURL||e.imageURL.includes('cd-default'))e.imageURL=ART+'935.png'}}
 }
-resolveGlobal();eventTime=r.time;trainerApp.tick();if(r.stale)eventError='Showing cached events; refresh failed.'}catch(e){eventError='Could not reach the event feed. Check your internet connection and retry.'}finally{eventBusy=false;status();if(['home','events','month','raids'].includes(page))render()}}
-async function loadDex(force=false){if(dexBusy)return;dexBusy=true;dexError='';if(page==='dex'||page==='saved')render();try{const r=await cached('pp.dex',POKE+'pokemon-species?limit=2000',7*86400000,d=>Array.isArray(d.results),force);dexData=r.data.results.map(p=>({name:p.name,id:Number(p.url.split('/').filter(Boolean).pop())})).filter(p=>Number.isFinite(p.id)).sort((a,b)=>a.id-b.id);if(r.stale)dexError='Using cached Pokédex.'}catch(e){dexError='PokéAPI is unavailable. Check your internet connection and retry.'}finally{dexBusy=false;if(page==='dex'||page==='saved')render()}}
+resolveGlobal();eventTime=r.time;trainerApp.tick();if(r.stale)eventError='Showing cached events; refresh failed.'}catch(e){eventError='Could not reach the event feed. Check your internet connection and retry.'}finally{eventBusy=false;status();trainerApp.updateLive();if(['home','events','month','raids'].includes(page))render()}}
+async function loadDex(force=false){if(dexBusy)return;dexBusy=true;dexError='';if(page==='dex'||page==='saved')render();try{const r=await cached('pp.dex',POKE+'pokemon-species?limit=2000',7*86400000,d=>Array.isArray(d.results),force);dexData=r.data.results.map(p=>({name:p.name,id:Number(p.url.split('/').filter(Boolean).pop())})).filter(p=>Number.isFinite(p.id)).sort((a,b)=>a.id-b.id);if(r.stale)dexError='Using cached Pokédex.'}catch(e){dexError='PokéAPI is unavailable. Check your internet connection and retry.'}finally{dexBusy=false;if(page==='dust')trainerApp.speciesList();if(page==='dex'||page==='saved')render()}}
 function status(){const s=$('#status');s.innerHTML=`<i class="dot ${eventData&&!eventError?'ok':''}"></i>${eventBusy?'Syncing events…':eventError?'Feed unavailable / cached':eventData?'Event feed connected':'Not connected'}`}
-function go(p){if(!['home','events','dex','saved','about','news','hunt','trainer','month','raids','more'].includes(p))p='home';page=p;document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.page===p);b.setAttribute('aria-current',b.dataset.page===p?'page':'false')});render();if((p==='dex'||p==='saved')&&!dexData&&!dexBusy)loadDex();window.scrollTo(0,0)}function navigate(p){location.hash=p;go(p)}window.addEventListener('hashchange',()=>go(location.hash.slice(1)));const intro=(k,h,d)=>`<div class="intro"><div class="eyebrow">${k}</div><h1>${h}</h1><p class="muted">${d}</p></div>`;const notice=(msg,act)=>`<div class="notice empty">${esc(msg)}${act?`<br><button class="btn" data-action="${act}">Try again</button>`:''}</div>`;const footer=()=>`<div class="source">Unofficial fan project. Event data: <a href="https://lilydex.com/docs" target="_blank" rel="noopener">lily dex API</a> / GO Calendar. Extended details: <a href="https://pokelitee.github.io/leak-duck/" target="_blank" rel="noopener">Leak Duck API</a> / Leek Duck. Pokédex: <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokéAPI</a>. Pokémon artwork and names belong to their respective owners. Not affiliated with Nintendo, The Pokémon Company or the Pokémon GO developers.</div>`;function eventsFor(f='all'){return (eventData||[]).filter(e=>f==='all'?phase(e)!=='past':phase(e)===f)}function eventCard(e){let p=phase(e),img=safe(e.imageURL);return `<article class="tile event">${img?`<img loading="lazy" src="${img}" alt="" onerror="this.hidden=true">`:''}<div class="inside"><div class="tag ${p==='upcoming'?'up':''}">${esc(tags[e.tag]||e.tag||'Event')} · ${p==='live'?'Live now':p==='past'?'Ended':'Upcoming'}</div><h3>${esc(e.title||e.summary)}</h3><div class="date">${fmt(e.start)} → ${fmt(e.end)} ${zoneLabel()}</div>${p!=='past'?`<div class="muted" data-count="${p==='live'?e.end:e.start}" style="font-size:12px">${p==='live'?'Ends in':'Starts in'} ${countdown(p==='live'?e.end:e.start)}</div>`:''}<button class="btn" data-event="${esc(e.key)}">Event details →</button></div></article>`}function eventList(es){return es.length?es.map(eventCard).join(''):notice(eventBusy?'Loading event schedule…':eventError||'No matching events in the feed.',eventError?'refresh-events':'')}
+function go(p){if(!['home','events','dex','saved','about','news','hunt','trainer','month','raids','more','dust'].includes(p))p='home';page=p;document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('active',b.dataset.page===p);b.setAttribute('aria-current',b.dataset.page===p?'page':'false')});render();if((p==='dex'||p==='saved')&&!dexData&&!dexBusy)loadDex();window.scrollTo(0,0)}function navigate(p){location.hash=p;go(p)}window.addEventListener('hashchange',()=>{if(location.hash.slice(1)!==page)go(location.hash.slice(1))});const intro=(k,h,d)=>`<div class="intro"><div class="eyebrow">${k}</div><h1>${h}</h1><p class="muted">${d}</p></div>`;const notice=(msg,act)=>`<div class="notice empty">${esc(msg)}${act?`<br><button class="btn" data-action="${act}">Try again</button>`:''}</div>`;const footer=()=>`<div class="source">Unofficial fan project. Event data: <a href="https://lilydex.com/docs" target="_blank" rel="noopener">lily dex API</a> / GO Calendar. Extended details: <a href="https://pokelitee.github.io/leak-duck/" target="_blank" rel="noopener">Leak Duck API</a> / Leek Duck. Pokédex: <a href="https://pokeapi.co/" target="_blank" rel="noopener">PokéAPI</a>. Pokémon artwork and names belong to their respective owners. Not affiliated with Nintendo, The Pokémon Company or the Pokémon GO developers.</div>`;function eventsFor(f='all'){return (eventData||[]).filter(e=>f==='all'?phase(e)!=='past':phase(e)===f)}function eventCard(e){let p=phase(e),img=safe(e.imageURL);return `<article class="tile event">${img?`<img loading="lazy" src="${img}" alt="" onerror="this.hidden=true">`:''}<div class="inside"><div class="tag ${p==='upcoming'?'up':''}">${esc(tags[e.tag]||e.tag||'Event')} · ${p==='live'?'Live now':p==='past'?'Ended':'Upcoming'}</div><h3>${esc(e.title||e.summary)}</h3><div class="date">${fmt(e.start)} → ${fmt(e.end)} ${zoneLabel()}</div>${p!=='past'?`<div class="muted" data-count="${p==='live'?e.end:e.start}" style="font-size:12px">${p==='live'?'Ends in':'Starts in'} ${countdown(p==='live'?e.end:e.start)}</div>`:''}<button class="btn" data-event="${esc(e.key)}">Event details →</button></div></article>`}function eventList(es){return es.length?es.map(eventCard).join(''):notice(eventBusy?'Loading event schedule…':eventError||'No matching events in the feed.',eventError?'refresh-events':'')}
 function home(){const es=eventsFor(),live=eventsFor('live'),up=eventsFor('upcoming'),featured=live.find(e=>e.tag==='CD')||up.find(e=>e.tag==='CD')||up[0]||live[0];return '<div class="festive-banner"><span aria-hidden="true">❄</span> Christmas at PokéPulse · Happy holidays, Trainer!</div>'+intro('Your adventure starts here','Trainer dashboard','Stay ahead of the next event, explore Pokémon and build your collection.')+`${highlights(live,up)}${!featured?`<section class="hero"><div class="eyebrow">${featured?'Featured event · '+(phase(featured)==='live'?'Live now':'Upcoming'):'Event schedule'}</div><h2>${featured?esc(featured.title||featured.summary):eventBusy?'Connecting to the event feed…':'Explore what’s next'}</h2><p class="muted">${featured?fmt(featured.start)+' – '+fmt(featured.end)+' '+zoneLabel():esc(eventError||'Stay tuned! New events will appear here when available.')}</p>${featured?`<div class="count" data-count="${phase(featured)==='live'?featured.end:featured.start}">${phase(featured)==='live'?'Ends in':'Starts in'} ${countdown(phase(featured)==='live'?featured.end:featured.start)}</div><button class="btn primary" data-event="${esc(featured.key)}">View event</button>`:`<button class="btn primary" data-action="refresh-events" style="margin-top:15px">Refresh events</button>`}</section>`:''}<div class="section"><div class="sectionhead"><h2>Explore</h2></div><div class="grid">${[['events','▣','Event calendar','Live and upcoming events'],['dex','◉','Pokédex','Search every indexed species'],['saved','☆','My collection',`${saved.size} saved Pokémon`],['about','⚙','Settings','Data sources and installation']].map(([p,i,t,d])=>`<button class="tile action" data-go="${p}"><span class="symbol">${i}</span><h3>${t}</h3><p class="muted">${d}</p></button>`).join('')}</div></div><div class="section"><div class="sectionhead"><h2>Coming up</h2><button class="btn" data-go="events">All events</button></div><div class="grid">${eventList(up.slice(0,4))}</div></div>${footer()}`}
 function events(){const types=[...new Set((eventData||[]).map(e=>e.tag).filter(Boolean))].sort((a,b)=>(tags[a]||a).localeCompare(tags[b]||b));const es=eventsFor(filter).filter(e=>category==='all'||e.tag===category);return intro('Live intelligence','Event calendar','Times in '+zoneLabel()+'. Community feed schedules can change.')+`<div class="toolbar"><select id="category" aria-label="Event type"><option value="all">All event types</option>${types.map(t=>`<option value="${esc(t)}" ${category===t?'selected':''}>${esc(tags[t]||t)}</option>`).join('')}</select><button class="btn" data-action="refresh-events" ${eventBusy?'disabled':''}>↻ Refresh</button></div><div class="chips">${[['all','Current & upcoming'],['live','Live now'],['upcoming','Upcoming'],['past','Past']].map(([f,l])=>`<button class="chip ${filter===f?'active':''}" data-filter="${f}">${l}</button>`).join('')}</div><p class="muted" style="margin-bottom:12px;font-size:12px">${eventTime?'Fetched '+fmt(eventTime)+ ' '+zoneLabel()+' · ':''}${es.length} events ${esc(eventError)}</p><div class="grid">${eventList(es)}</div>${footer()}`}
 function monCard(p){return `<button class="pokemon" data-mon="${p.id}">${saved.has(p.id)?'<span class="star">★</span>':''}<span class="num">#${String(p.id).padStart(4,'0')}</span><img src="${ART+p.id}.png" loading="lazy" alt="" onerror="this.style.visibility='hidden'"><strong>${esc(title(p.name))}</strong></button>`}function dexResults(){let list=(dexData||[]).filter(p=>page!=='saved'||saved.has(p.id));const q=query.trim().toLowerCase();if(q&&page==='dex')list=list.filter(p=>p.name.includes(q.replace(/ /g,'-'))||String(p.id)===q.replace(/^#/,'').replace(/^0+(?=\d)/,''));let max=Math.max(1,Math.ceil(list.length/PAGE_SIZE));dexPage=Math.min(dexPage,max-1);return `<p class="muted" style="margin:0 0 12px;font-size:12px">${list.length} Pokémon ${esc(dexError)}</p><div class="dexgrid">${list.length?list.slice(dexPage*PAGE_SIZE,(dexPage+1)*PAGE_SIZE).map(monCard).join(''):notice(dexBusy?'Loading the Pokédex…':dexError|| (page==='saved'?'No saved Pokémon yet. Open the Pokédex and save your favourites.':'No Pokémon match your search.'),dexError?'refresh-dex':'')}</div>${max>1?`<div class="pager"><button class="btn" data-action="prev" ${dexPage===0?'disabled':''}>← Previous</button><span>${dexPage+1} / ${max}</span><button class="btn" data-action="next" ${dexPage>=max-1?'disabled':''}>Next →</button></div>`:''}`}
@@ -195,7 +217,7 @@ function dex(){return intro('National database',page==='saved'?'My collection':'
 let christmasTheme=read('pp.christmasTheme',false)===true;
 function applyChristmasTheme(on){christmasTheme=on===true;document.documentElement.setAttribute('data-theme',christmasTheme?'christmas':'default');const meta=document.querySelector('meta[name="theme-color"]');if(meta)meta.setAttribute('content',christmasTheme?'#102820':'#101522');const sw=document.getElementById('christmas-theme');if(sw)sw.checked=christmasTheme;const label=document.getElementById('christmas-theme-state');if(label)label.textContent=christmasTheme?'On':'Off'}
 document.addEventListener('change',e=>{if(e.target.id==='christmas-theme'){applyChristmasTheme(e.target.checked);write('pp.christmasTheme',christmasTheme)}});
-function about(){return intro('App information','Settings','PokéPulse v0.4 · Independent Pokémon fan project')+`<div class="tile"><h3>Appearance</h3><div class="theme-row" style="margin-top:13px"><div><h3>🎄 Christmas theme</h3><p class="muted">Festive colours, snow and holiday decorations. Your event data stays the same.</p></div><label class="theme-switch"><input type="checkbox" id="christmas-theme" aria-label="Christmas theme" ${christmasTheme?'checked':''}><span id="christmas-theme-state">${christmasTheme?'On':'Off'}</span></label></div></div><div class="section tile">${settingsTime()}</div><div class="section tile"><h3>Data & privacy</h3><p class="muted">Events cached for 30 minutes; the species index for seven days. Your collection is stored in your browser, not uploaded. No account needed.</p><button class="btn" style="margin-top:12px" data-action="refresh-events">Refresh event feed</button></div><div class="section tile"><h3>Install PokéPulse</h3><p class="muted">When hosted over HTTPS, use your browser’s Install app or Add to Home Screen menu. The downloaded HTML opens directly in a browser but cannot install as a PWA from a local file.</p></div>${footer()}`}
+function about(){return intro('App information','Settings','PokéPulse v0.5 · Independent Pokémon fan project')+`<div class="tile"><h3>Appearance</h3><div class="theme-row" style="margin-top:13px"><div><h3>🎄 Christmas theme</h3><p class="muted">Festive colours, snow and holiday decorations. Your event data stays the same.</p></div><label class="theme-switch"><input type="checkbox" id="christmas-theme" aria-label="Christmas theme" ${christmasTheme?'checked':''}><span id="christmas-theme-state">${christmasTheme?'On':'Off'}</span></label></div></div><div class="section tile">${settingsTime()}</div><div class="section tile"><h3>Data & privacy</h3><p class="muted">Events cached for 30 minutes; the species index for seven days. Your collection is stored in your browser, not uploaded. No account needed.</p><button class="btn" style="margin-top:12px" data-action="refresh-events">Refresh event feed</button></div><div class="section tile"><h3>Install PokéPulse</h3><p class="muted">When hosted over HTTPS, use your browser’s Install app or Add to Home Screen menu. The downloaded HTML opens directly in a browser but cannot install as a PWA from a local file.</p></div>${footer()}`}
 function render(){main.innerHTML=page==='home'?home():page==='news'?newsPage():page==='events'?events():page==='dex'||page==='saved'?dex():about();status()}
 function showEvent(key){const e=(eventData||[]).find(x=>x.key===key);if(!e)return;modalSeq++;const img=safe(e.imageURL),url=safe(e.url);body.innerHTML=`<div class="eyebrow">${esc(tags[e.tag]||e.tag||'Event')}</div><h2>${esc(e.title||e.summary)}</h2>${img?`<img class="detailimg" src="${img}" alt="" onerror="this.hidden=true">`:''}<p class="muted">${fmt(e.start)} → ${fmt(e.end)} ${zoneLabel()}</p><p style="color:var(--mint);margin:10px 0" ${phase(e)!=='past'?`data-count="${phase(e)==='live'?e.end:e.start}"`:''}>${phase(e)==='past'?'Event ended':(phase(e)==='live'?'Ends in ':'Starts in ')+countdown(phase(e)==='live'?e.end:e.start)}</p><div class="desc">${esc(e.description||'No additional description provided by the feed.')}</div>${url?`<p style="margin-top:14px"><a href="${url}" target="_blank" rel="noopener">Original event source ↗</a></p>`:''}`;if(!dialog.open)dialog.showModal()}
 async function showMon(id){const seq=++modalSeq,p=(dexData||[]).find(x=>x.id===id);body.innerHTML=`<div class="eyebrow">National Pokédex #${id}</div><h2>${esc(title(p?.name||''))}</h2><p class="muted">Loading Pokémon details…</p>`;if(!dialog.open)dialog.showModal();try{const species=await cached('pp.species.'+id,POKE+'pokemon-species/'+id,7*86400000,d=>!!d.varieties);const v=species.data.varieties.find(x=>x.is_default)||species.data.varieties[0];const mon=await cached('pp.mon.'+id,v.pokemon.url,7*86400000,d=>Array.isArray(d.stats));if(seq!==modalSeq||!dialog.open)return;const m=mon.data,s=species.data,a=m.sprites?.other?.['official-artwork']||{},fl=s.flavor_text_entries?.find(x=>x.language.name==='en')?.flavor_text;body.innerHTML=`<div class="eyebrow">National Pokédex #${id}</div><h2>${esc(title(p?.name||m.name))}</h2><img id="monart" class="detailimg" src="${safe(a.front_default||ART+id+'.png')}" alt="${esc(title(m.name))}"><div class="toolbar"><button class="btn" data-save="${id}">${saved.has(id)?'★ Saved — remove':'☆ Save to collection'}</button>${a.front_shiny?`<button class="btn" id="shiny" data-normal="${safe(a.front_default||ART+id+'.png')}" data-shiny="${safe(a.front_shiny)}">✦ View shiny</button>`:''}</div><div class="types">${m.types.map(t=>`<span class="type">${esc(t.type.name)}</span>`).join('')}</div><div class="metrics"><div class="metric"><b>${m.height/10} m</b><small>Height</small></div><div class="metric"><b>${m.weight/10} kg</b><small>Weight</small></div><div class="metric"><b>${m.stats.reduce((n,x)=>n+x.base_stat,0)}</b><small>Base total</small></div></div><h3>Main-series base stats</h3><p class="muted" style="font-size:12px">Not Pokémon GO combat stats or IVs.</p>${m.stats.map(x=>`<div class="bar"><span>${esc(title(x.stat.name))}</span><div class="track"><div class="fill" style="width:${Math.min(100,x.base_stat/255*100)}%"></div></div><b>${x.base_stat}</b></div>`).join('')}<p class="muted" style="margin-top:15px">${esc(fl?.replace(/[\n\f]/g,' ')||'')}</p>`}catch(e){if(seq===modalSeq&&dialog.open)body.innerHTML+=`<p class="muted">Could not retrieve details. <button class="btn" data-mon="${id}">Retry</button></p><button class="btn" data-save="${id}">${saved.has(id)?'★ Saved — remove':'☆ Save to collection'}</button>`}}
@@ -262,12 +284,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  async function loadRich(force=false){
   if(richBusy)return;richBusy=true;
   try{const r=await cached('pp.richEvents',RICH,30*60000,d=>!!d&&typeof d==='object'&&!Array.isArray(d)&&Object.values(d).some(Array.isArray),force);richRows=Object.values(r.data).filter(Array.isArray).flat().filter(x=>x&&typeof x.article_url==='string');richState=r.stale?'cached':'ready';richTime=r.time}
-  catch{richState='error'}finally{richBusy=false;resolveGlobal();if(['home','events','month','raids'].includes(page))render();if(dialog.open&&openEventKey){const e=(eventData||[]).find(x=>x.key===openEventKey);if(e){body.innerHTML=detailedBody(e);fillCP(e)}}}
+  catch{richState='error'}finally{richBusy=false;resolveGlobal();updateLive();if(['home','events','month','raids'].includes(page))render();if(dialog.open&&openEventKey){const e=(eventData||[]).find(x=>x.key===openEventKey);if(e){body.innerHTML=detailedBody(e);fillCP(e)}}}
  }
  const oldLoad=loadEvents;loadEvents=function(force=false){loadRich(force);loadNews(force);return oldLoad(force)};
 
 // Trainer tools share the existing event, bookmark and calendar state.
-const routes={hunt:['✦','Shundo Hunter'],raids:['⬡','Raid Hub'],month:['▦','Calendar'],trainer:['◎','Trainer'],more:['•••','More']};
+const routes={dust:['✧','Stardust Planner'],hunt:['✦','Shundo Hunter'],raids:['⬡','Raid Hub'],month:['▦','Calendar'],trainer:['◎','Trainer'],more:['•••','More']};
 const teams=['Unassigned','Mystic','Valor','Instinct'],themes=['Dark','Light','Team','Seasonal'];
 let profile=read('pp.trainer',{}),targets=new Set(read('pp.targets',[])),theme=read('pp.style','Dark');
 let prefs=read('pp.alerts',{lead:30,start:true,end:true,news:false,system:false}),alerts=read('pp.watch',[]);
@@ -277,6 +299,7 @@ const field=(label,control)=>`<label class="field">${label}${control}</label>`;
 const btn=(key,label,active=false)=>`<button type="button" class="chip ${active?'active':''}" data-do="${key}">${label}</button>`;
 const report=e=>`<a class="official" href="https://github.com/pulverised/pokepulse/issues/new?title=${encodeURIComponent('Data correction · '+(e?.title||'PokéPulse'))}&amp;body=${encodeURIComponent((e?.url||'')+'\nWhat needs correcting?\n\nSource for the correction\n')}" target="_blank" rel="noopener">Report incorrect information ↗</a>`;
 function paint(){
+ const logo=$('.logo');logo.dataset.season=['❄','❄','🌷','🌷','🌷','☀️','☀️','☀️','🍂','🍂','🍂','❄'][new Date().getMonth()];
  const festive=christmasTheme||(theme==='Seasonal'&&new Date().getMonth()===11);
  document.documentElement.dataset.theme=festive?'christmas':theme==='Team'?profile.team||'default':theme;
 }
@@ -285,7 +308,7 @@ function trainer(){
  return intro('On this device','Trainer profile','Choose your team and personalise your dashboard.')+`
  <div class="tile badge"><span>${esc(profile.avatar||'⚡')}</span><div><h2>${esc(profile.name||'Trainer')}</h2><p>${esc(profile.team||teams[0])} · ${profile.level?'Level '+esc(profile.level):'Level unset'}</p></div></div>
  <div class="metrics">${[[saved.size,'Collection'],[targets.size,'Hunts'],[bookmarked.size,'Saved events']].map(([n,t])=>`<div class="tile"><b>${n}</b>${t}</div>`).join('')}</div>
- <form class="tile" id="profile"><div class="grid">
+ ${wallet()}<form class="tile section" id="profile"><div class="grid">
  ${field('Trainer name',`<input name="name" maxlength="32" value="${esc(profile.name)}" placeholder="Trainer">`)}
  ${field('Level',`<input name="level" type="number" min="1" max="80" value="${esc(profile.level)}">`)}
  ${field('Team','<select name="team">'+options(teams,profile.team)+'</select>')}
@@ -304,9 +327,9 @@ function controls(){
  ${[['start','Starting soon'],['end','Ending soon'],['news','New announcements'],['system','Also show device notifications']].map(([k,l])=>`<label class="pref">${l}<input type="checkbox" data-pref="${k}" ${prefs[k]?'checked':''}></label>`).join('')}
  <p class="muted">Select “Watch event” on an event. Alerts run while the app is active. Import a calendar reminder for alerts when closed. Your calendar controls delivery.</p>
  <h4>Watched events · ${alerts.length}</h4>${alerts.map((a,i)=>`<div class="pref">${esc(a.name)}${btn('unwatch'+i,'Remove')}</div>`).join('')}</section>
- <section class="tile section"><h3>Backup & restore</h3><p>Keep a copy of your profile, favourites, event bookmarks, watches and preferences. Restoring merges saved items and replaces settings.</p>
+ <section class="tile section"><h3>Backup & restore</h3><p>Keep a copy of your profile, favourites, event bookmarks, watches and preferences. Restoring merges saved items and replaces settings and any included Stardust plans.</p>
  <div class="chips">${btn('export','Export backup')}${btn('import','Restore backup')}<input type="file" accept=".json" id="restore" hidden></div>${report()}</section>
- <details class="tile section"><summary>What’s new · v0.4</summary><p>Trainer profiles, Shundo Hunter, Raid Hub, monthly calendar, personalised alerts, automatic event summaries, themes and backups.</p><p>v0.3 introduced local times, event guides and official news.</p></details>`
+ <details class="tile section"><summary>What’s new · v0.5</summary><p>Volt branding, live event targets in Shundo Hunter and the Stardust Planner.</p><b>v0.4</b><p>Trainer profiles, Shundo Hunter, Raid Hub, monthly calendar, personalised alerts, automatic event summaries, themes and backups.</p><p>v0.3 introduced local times, event guides and official news.</p></details>`
 }
 function toast(msg){
  let el=$('#toasts');if(!el){el=document.createElement('div');el.id='toasts';el.role='status';document.body.append(el)}
@@ -338,7 +361,7 @@ function reminder(e){
  return phase(e)==='past'?'':`<div class="chips"><button class="chip" data-watch="${esc(e.key)}">${alerts.some(a=>a.key===identity(e))?'✓ Watching · remove':'Watch event'}</button><button class="chip" data-do="configure">${leadText(prefs.lead)} before · edit</button></div>`
 }
 function exportData(){
- const data={version:4,profile,theme,targets:[...targets],alerts,prefs,saved:[...saved],bookmarks:[...bookmarked],manual,clock,christmasTheme};
+ const data={version:5,budget,profile,theme,targets:[...targets],alerts,prefs,saved:[...saved],bookmarks:[...bookmarked],manual,clock,christmasTheme};
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data)],{type:'application/json'}));a.download='Pokepulse-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
 }
 async function restore(file){
@@ -346,10 +369,10 @@ async function restore(file){
  try{
  if(file.size>1000000)throw Error();
  const d=JSON.parse(await file.text()),str=v=>typeof v==='string'&&v.length<500;
- if(d.version!==4||!d.saved.every(n=>Number.isInteger(n)&&n>0)||!d.targets.every(str)||!d.bookmarks.every(str)||!d.alerts.every(a=>str(a.key)&&str(a.name))||!themes.includes(d.theme)||!leads.includes(d.prefs.lead)||!['start','end','news','system'].every(k=>typeof d.prefs[k]==='boolean')||!['h12','h23'].includes(d.clock)||!str(d.manual)||typeof d.christmasTheme!=='boolean'||!d.profile||typeof d.profile!=='object'||!Object.values(d.profile).every(str)||d.profile.team&&!teams.includes(d.profile.team))throw Error();
- if(!confirm('Merge saved items and restore the profile and settings from this file?'))return;
+ if((d.version!==4&&(d.version!==5||!validBudget(d.budget)))||!d.saved.every(n=>Number.isInteger(n)&&n>0)||!d.targets.every(str)||!d.bookmarks.every(str)||!d.alerts.every(a=>str(a.key)&&str(a.name))||!themes.includes(d.theme)||!leads.includes(d.prefs.lead)||!['start','end','news','system'].every(k=>typeof d.prefs[k]==='boolean')||!['h12','h23'].includes(d.clock)||!str(d.manual)||typeof d.christmasTheme!=='boolean'||!d.profile||typeof d.profile!=='object'||!Object.values(d.profile).every(str)||d.profile.team&&!teams.includes(d.profile.team))throw Error();
+ if(!confirm('Merge saved items and restore the profile, settings and any included Stardust plans from this file?'))return;
  const merge=(a,b)=>[...new Set([...a,...b])];
- const values={saved:merge(saved,d.saved),eventBookmarks:merge(bookmarked,d.bookmarks),targets:merge(targets,d.targets),watch:[...new Map([...alerts,...d.alerts].map(a=>[a.key,a])).values()],trainer:d.profile,style:d.theme,alerts:d.prefs,zone:d.manual,clock:d.clock,christmasTheme:d.christmasTheme};
+ const values={...(d.version===5?{dust:d.budget}:{}),saved:merge(saved,d.saved),eventBookmarks:merge(bookmarked,d.bookmarks),targets:merge(targets,d.targets),watch:[...new Map([...alerts,...d.alerts].map(a=>[a.key,a])).values()],trainer:d.profile,style:d.theme,alerts:d.prefs,zone:d.manual,clock:d.clock,christmasTheme:d.christmasTheme};
  const before=Object.keys(values).map(k=>['pp.'+k,localStorage.getItem('pp.'+k)]);
  try{for(const [k,v] of Object.entries(values))localStorage.setItem('pp.'+k,JSON.stringify(v))}
  catch(err){for(const [k,v] of before)v===null?localStorage.removeItem(k):localStorage.setItem(k,v);throw err}
@@ -412,11 +435,15 @@ function searchResults(){
  return q?stats.filter(p=>display(p).toLowerCase().includes(q)||String(p.pokemon_id)===q).slice(0,25).map(p=>btn('pick'+formKey(p),esc(display(p)))).join('')||'No match in GO data.':''
 }
 function hunt(){
+ const items=liveOptions();
+ lastLive=JSON.stringify(items.map(a=>[a.e.key,a.e.end,a.m.name,a.shiny]));
+ if(!pinned){const first=items.find(a=>a.p&&(!chosenEvent||a.e.key===chosenEvent));selected=first?formKey(first.p):''}
+ 
  const p=stats.find(x=>formKey(x)===selected)||stats.find(x=>display(x)===term)||stats.find(x=>targets.has(formKey(x)))||stats.find(x=>x.pokemon_id===570&&x.form==='Normal')||stats[0];
  if(p)selected=formKey(p);
  const t=types.get(selected)||[],normal=p?.form==='Normal';
  return intro('15 / 15 / 15','Shundo Hunter','Search by name, form or Pokédex number.')+`
- <div class="toolbar"><input id="hunter" type="search" placeholder="Find a Pokémon…" aria-label="Find a Pokémon" value="${esc(term)}"></div>
+ ${activeHunts(items)}<div class="toolbar"><input id="hunter" type="search" placeholder="Find a Pokémon…" aria-label="Find a Pokémon" value="${esc(term)}"></div>
  <div class="chips" id="matches">${searchResults()}</div>
  ${targets.size?'<div class="chips">★ '+stats.filter(x=>targets.has(formKey(x))).map(x=>btn('pick'+formKey(x),esc(display(x)),formKey(x)===selected)).join('')+'</div>':''}
  ${p?`<section class="tile hunt"><div class="eyebrow">#${p.pokemon_id} · ${esc(t.join(' / '))}</div><h2>${esc(display(p))}</h2>
@@ -475,19 +502,165 @@ function autoGuide(e){
  ${groups.find(([k])=>k==='raids')?btn('raidLink','Open Raid Hub'):''}
  <div class="chips">${[...new Set(groups.flatMap(([,v])=>v.map(x=>x.name)))].slice(0,5).map(n=>`<button class="chip" data-hunt="${esc(n)}">Check CP · ${esc(n)}</button>`).join('')}</div><small>Compiled from the matched Leek Duck listing.</small></div>`
 }
-const extraPages={hunt,trainer,month,raids,more:()=>intro('PokéPulse','More','Tools, collection and preferences')+links(['month','trainer'])+['news','dex','saved','about'].map((k,i)=>`<button class="tile headline section" data-go="${k}">${['Official news','Pokédex','Collection','Settings'][i]} →</button>`).join('')};
+// PoGoAPI pokemon_powerup_requirements.json, 16 Dec 2026. One row per half level from 1.
+const steps=[[200,1,0],[200,1,0],[200,1,0],[200,1,0],[400,1,0],[400,1,0],[400,1,0],[400,1,0],[600,1,0],[600,1,0],[600,1,0],[600,1,0],[800,1,0],[800,1,0],[800,1,0],[800,1,0],[1000,1,0],[1000,1,0],[1000,1,0],[1000,1,0],[1300,2,0],[1300,2,0],[1300,2,0],[1300,2,0],[1600,2,0],[1600,2,0],[1600,2,0],[1600,2,0],[1900,2,0],[1900,2,0],[1900,2,0],[1900,2,0],[2200,2,0],[2200,2,0],[2200,2,0],[2200,2,0],[2500,2,0],[2500,2,0],[2500,2,0],[2500,2,0],[3000,3,0],[3000,3,0],[3000,3,0],[3000,3,0],[3500,3,0],[3500,3,0],[3500,3,0],[3500,3,0],[4000,3,0],[4000,3,0],[4000,4,0],[4000,4,0],[4500,4,0],[4500,4,0],[4500,4,0],[4500,4,0],[5000,4,0],[5000,4,0],[5000,4,0],[5000,4,0],[6000,6,0],[6000,6,0],[6000,6,0],[6000,6,0],[7000,8,0],[7000,8,0],[7000,8,0],[7000,8,0],[8000,10,0],[8000,10,0],[8000,10,0],[8000,10,0],[9000,12,0],[9000,12,0],[9000,12,0],[9000,12,0],[10000,15,0],[10000,15,0],[10000,0,10],[10000,0,10],[11000,0,10],[11000,0,10],[11000,0,12],[11000,0,12],[12000,0,12],[12000,0,12],[12000,0,15],[12000,0,15],[13000,0,15],[13000,0,15],[13000,0,17],[13000,0,17],[14000,0,17],[14000,0,17],[14000,0,20],[14000,0,20],[15000,0,20],[15000,0,20]];
+const rates={Normal:[10,10],Lucky:[5,10],Shadow:[12,12],Purified:[9,9]};
+const num=n=>n.toLocaleString('en-GB');
+const validQty=n=>Number.isSafeInteger(n)&&n>=0&&n<=9999999999;
+const validPlan=p=>p&&typeof p.name==='string'&&p.name.length<=60&&Object.hasOwn(rates,p.type)&&[p.from,p.to].every(n=>Number.isInteger(n*2)&&n>=1&&n<=50)&&p.from<p.to;
+const validBudget=d=>d&&validQty(d.balance)&&validQty(d.goal)&&Array.isArray(d.plans)&&d.plans.length<=500&&d.plans.every(validPlan);
+let budget=read('pp.dust',null);
+if(!validBudget(budget))budget={balance:0,goal:0,plans:[]};
+function costFor(p){
+ const [dust,candy]=rates[p.type];
+ return steps.slice(p.from*2-2,p.to*2-2).reduce(([d,c,x],[a,b,f])=>[d+a*dust/10,c+Math.ceil(b*candy/10),x+Math.ceil(f*candy/10)],[0,0,0])
+}
+function totalCost(){return budget.plans.reduce((n,p)=>n+costFor(p)[0],0)}
+function wallet(){
+ const {balance:b,goal:g}=budget;
+ return `<div class="tile vault"><div class="eyebrow">Stardust · ${esc(profile.name||'Trainer')}</div><h2>✦ ${num(b)}</h2>
+ ${g?`<progress max="${g}" value="${Math.min(b,g)}"></progress><p>${num(Math.max(0,g-b))} left to reach ${num(g)}</p>`:'<p>Set your balance and savings goal.</p>'}
+ <p>${budget.plans.length} upgrade plans · ${num(totalCost())} Stardust</p>${page==='trainer'?'<button class="btn" data-go="dust">Open Stardust Planner →</button>':''}</div>`
+}
+const numeric=(id,label,value,min=0,max=9999999999,step=1)=>field(label,`<input required id="${id}" inputmode="${step===1?'numeric':'decimal'}" type="number" min="${min}" max="${max}" step="${step}" value="${value}">`);
+function dust(){
+ return intro('Trainer tools','Stardust Planner','Your balance is entered manually and saved on this device.')+`
+ <div id="plannerStatus" role="status"></div><div id="wallet">${wallet()}</div>
+ <form id="budget" class="tile section"><h3>My balance</h3><div class="grid">${numeric('balance','Current Stardust',budget.balance)}${numeric('goal','Savings goal',budget.goal)}</div><button class="btn primary">Save balance & goal</button></form>
+ <form class="tile section" id="upgrade"><h3>Power-up costs</h3><p class="muted">Enter the Pokémon’s level in half steps. Standard costs only. Eternatus uses a separate schedule.</p>
+ <div class="grid">${field('Pokémon','<input list="species" id="planName" maxlength="60" placeholder="Choose or type a name" required><datalist id="species"></datalist>')}
+ ${field('Cost type','<select id="costType">'+options(Object.keys(rates),'Normal')+'</select>')}
+ ${numeric('fromLevel','Current level',20,1,49.5,0.5)}${numeric('toLevel','Target level',40,1.5,50,0.5)}</div>
+ <div id="quote" aria-live="polite"></div><button class="btn primary">Save upgrade plan</button></form>
+ <div id="plans" class="section tile"></div>
+ <form class="tile section" id="farm"><h3>Catch earnings</h3><p class="muted">Estimate a session with the same catch rewards throughout.</p>
+ <div class="grid">${numeric('baseDust','Base Stardust per catch',100,1,100000)}${numeric('speed','Catches per hour',60,1,10000)}
+ ${numeric('minutes','Session minutes',30,1,1440)}${field('Catch bonus','<select id="mult">'+['Automatic','1×','2×','3×','4×','Custom'].map(v=>'<option>'+v+'</option>').join('')+'</select>')}
+ <div hidden id="manualRate">${numeric('customRate','Custom multiplier',1,1,100,0.01)}</div></div>
+ <p id="bonusNote" class="muted"></p>
+ <label class="pref">Matching weather ×1.25<input type="checkbox" id="boost"></label>
+ <label class="pref">Star Piece ×1.5<input type="checkbox" id="piece"></label>
+ <div id="yield" aria-live="polite"></div><p class="muted">Assumes the same bonuses stay active, including renewed Star Pieces. Excludes streaks and other rewards. Adjust base dust for special species.</p></form>
+ <p class="source">Standard half-level costs · <a href="https://pogoapi.net/api/v1/pokemon_powerup_requirements.json" target="_blank" rel="noopener">PoGoAPI ↗</a> · ${zoneLabel()}</p>`
+}
+function quote(){
+ const plan={name:$('#planName').value.trim(),from:$('#fromLevel').valueAsNumber,to:$('#toLevel').valueAsNumber,type:$('#costType').value};
+ if(!validPlan(plan)||/^eternatus\b/i.test(plan.name)){
+ $('#quote').textContent=/^eternatus\b/i.test(plan.name)?'Eternatus uses special costs and is unsupported.':'Select a higher target, with levels between 1 and 50.';return null}
+ const [d,c,x]=costFor(plan),delta=budget.balance-d;
+ $('#quote').innerHTML=`<div class="metrics">${[[d,'Stardust'],[c,'Candy'],[x,'Candy XL']].map(([n,l])=>'<div class="tile"><b>'+num(n)+'</b>'+l+'</div>').join('')}</div><p>${num(Math.abs(delta))} Stardust ${delta<0?'needed':'left'} for this upgrade.</p>`;
+ return plan
+}
+function drawBudget(){
+ $('#wallet').innerHTML=wallet();quote();earnings();
+ const diff=budget.balance-totalCost();
+ $('#plans').innerHTML='<h3>Saved upgrades</h3>'+budget.plans.map((p,i)=>`<div class="pref"><div><b>${esc(p.name)} · ${p.from} → ${p.to}</b><p>${p.type} · ${costFor(p).map((v,j)=>num(v)+' '+['Stardust','Candy','XL'][j]).join(' · ')}</p></div>${btn('removePlan'+i,'Remove')}</div>`).join('')+'<p>'+(budget.plans.length?num(Math.abs(diff))+' Stardust '+(diff<0?'short for':'left after')+' all plans.':'Saving a plan leaves your balance unchanged.')+'</p>'
+}
+function activeBonus(){
+ const found=[];
+ if(!eventError&&richState==='ready')for(const e of eventsFor('live')){
+ const lines=bonuses(e);
+ for(const s of lines){
+ const m=s.trim().match(/^(\d+(?:\.\d+)?)\s*[x×]\s*(?:catch stardust|stardust (?:for|from) catching pokémon|stardust (?:on|per) catch)[.!]?$/i);
+ if(m&&+m[1]>=1&&+m[1]<=100)found.push({rate:+m[1],event:e})
+ }
+ }
+ return found
+}
+function earnings(){
+ if(!$('#farm'))return;
+ const hits=activeBonus(),index=$('#mult').selectedIndex,custom=index===5;
+ $('#manualRate').hidden=!custom;$('#customRate').disabled=!custom;
+ const conflict=new Set(hits.map(x=>x.rate)).size>1;
+ const factor=custom?$('#customRate').valueAsNumber:index||(!conflict&&hits[0]?.rate)||1;
+ const note=eventError||richState!=='ready'?'Live bonuses unavailable or loading.':conflict?'Different bonuses overlap. Select the applicable rate manually.':hits.length?hits.map(x=>eventName(x.event)+' · '+x.rate+'× until '+fmt(x.event.end)).join(' / '):'No confirmed general catch bonus in the active feed.';
+ $('#bonusNote').textContent=note+' Using '+factor+'×'+(index?' manually.':'.');
+ const out=$('#yield');
+ if(!$('#farm').checkValidity()){out.textContent='Enter valid catch and session amounts.';return}
+ const per=Math.floor($('#baseDust').valueAsNumber*factor*($('#boost').checked?1.25:1)*($('#piece').checked?1.5:1)+1e-7);
+ const speed=$('#speed').valueAsNumber,n=Math.floor(speed*$('#minutes').valueAsNumber/60);
+ const needed=Math.ceil(Math.max(0,budget.goal-budget.balance)/per),mins=Math.ceil(needed*60/speed);
+ out.innerHTML=`<div class="estimate"><small>Estimated session · ${num(n)} catches</small><h2>+${num(n*per)} Stardust</h2><p>${num(per)} per catch · ${num(per*speed)} per hour</p>
+ <p>${!budget.goal?'Set a goal to see the time needed.':needed?num(needed)+' catches to goal · '+num(Math.floor(mins/60))+'h '+mins%60+'m':'Savings goal reached'}</p></div>`
+}
+function saveDust(next){
+ try{localStorage.setItem('pp.dust',JSON.stringify(next));budget=next;drawBudget();const el=$('#plannerStatus');el.textContent='✓ Saved on this device';clearTimeout(el.timer);el.timer=setTimeout(()=>el.textContent='',2300)}catch{toast('Could not save. Check available browser storage.')}
+}
+document.addEventListener('submit',e=>{
+ if(page!=='dust')return;e.preventDefault();
+ if(e.target.id==='budget')saveDust({...budget,balance:$('#balance').valueAsNumber,goal:$('#goal').valueAsNumber});
+ if(e.target.id==='upgrade'){
+ const plan=quote();if(!plan)return;
+ if(!plan.name||budget.plans.length>=500){toast('Enter a Pokémon name or remove an old plan.');return}
+ saveDust({...budget,plans:[...budget.plans,plan]})
+ }
+});
+for(const kind of ['input','change'])document.addEventListener(kind,e=>{
+ if(e.target.closest('#farm'))earnings();if(e.target.closest('#upgrade'))quote()
+});
+function speciesList(){
+ if($('#species'))$('#species').innerHTML=(dexData||[]).map(p=>'<option value="'+esc(title(p.name))+'"></option>').join('')
+}
+let pinned=false,chosenEvent='',lastLive='';
+function liveOptions(){
+ const choices=[];
+ for(const e of eventsFor('live')){
+ const g=guide(e),groups=mons(e),seen=new Set();
+ const entries=g?.name?[['spawns',[{name:g.name,shiny_available:true}]]]:groups.filter(([k])=>['spawns','raids','research','eggs'].includes(k));
+ for(const [k,arr] of entries)for(const m of arr){
+ const key=m.name.replace(/^Mega |^Shadow /,'').replace('Armored Mewtwo','Mewtwo (Armored)');
+ if(seen.has(key))continue;seen.add(key);
+ const p=stats.find(x=>display(x)===key);
+ const shiny=!g?.raid&&(m.shiny_available===true||groups.some(([l,a])=>l==='shiny'&&a.some(a=>a.name===m.name)));
+ choices.push({e,p,k,m,shiny,priority:e.tag==='CD'?0:/spotlight hour|raid hour/i.test(eventName(e))?1:e.tag==='RD'?2:shiny?3:4})
+ }
+ }
+ return choices.sort((a,b)=>a.priority-b.priority||a.e.end-b.e.end)
+}
+function activeHunts(list){
+ const live=[...new Set(list.map(a=>a.e))];
+ if(!live.some(e=>e.key===chosenEvent))chosenEvent='';
+ const shown=list.filter(a=>!chosenEvent||a.e.key===chosenEvent);
+ return `<div class="tile liveHunt"><div class="sectionhead"><h3>Live hunts</h3>${btn('follow',pinned?'Follow live':'Auto ✓',!pinned)}</div>
+ ${live.length?`<select id="liveChoice" aria-label="Active event"><option value="">All active hunts</option>${live.map(e=>'<option value="'+esc(e.key)+'" '+(chosenEvent===e.key?'selected':'')+'>'+esc(eventName(e))+'</option>').join('')}</select>
+ <div class="huntStrip">${shown.map(a=>`<button class="tile" data-livepick="${esc(a.p?formKey(a.p):'')}" data-sourcekey="${esc(a.e.key)}" aria-pressed="${!!a.p&&formKey(a.p)===selected}">
+ <small>${esc(eventName(a.e))}</small><b>${esc(a.m.name)}</b><small>${a.shiny?'✦ Shiny possible':guide(a.e)?.raid?'Shiny unavailable':'Shiny unconfirmed'}</small>
+ <small data-count="${a.e.end}">Ends in ${countdown(a.e.end)}</small><small>${a.p?esc(labels[a.k]||a.k):'Guide only · CP pending'}</small></button>`).join('')}</div>
+ <p class="muted">${pinned?'Your choice stays selected.':'Auto follows the first supported target.'} ${eventError||richState==='cached'?'Cached schedule. ':''}Event listings can vary by location.</p>`:'<p class="muted">No matched live targets yet. Search below or use a saved target.</p>'}</div>`
+}
+function updateLive(){
+ if(page==='dust')earnings();
+ if(page!=='hunt')return;
+ const items=liveOptions(),stamp=JSON.stringify(items.map(a=>[a.e.key,a.e.end,a.m.name,a.shiny]));
+ if(stamp===lastLive)return;
+ if(!pinned&&!term&&!$('#checkcp')?.value&&document.activeElement!==$('#hunter'))render();
+ else if($('.liveHunt')){$('.liveHunt').outerHTML=activeHunts(items);lastLive=stamp}
+}
+document.addEventListener('change',e=>{
+ if(e.target.id==='liveChoice'){chosenEvent=e.target.value;pinned=false;selected='';term='';render()}
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.livepick!==undefined){
+ if(!b.dataset.livepick){showEvent(b.dataset.sourcekey);return}
+ pinned=true;term='';selected=b.dataset.livepick;render()
+ }
+ if(b.dataset.do==='follow'){pinned=false;selected='';term='';render()}
+ if(b.dataset.do?.startsWith('removePlan'))saveDust({...budget,plans:budget.plans.filter((p,i)=>i!==Number(b.dataset.do.slice(10)))})
+});
+const extraPages={dust,hunt,trainer,month,raids,more:()=>intro('PokéPulse','More','Tools, collection and preferences')+links(['month','trainer','dust'])+['news','dex','saved','about'].map((k,i)=>`<button class="tile headline section" data-go="${k}">${['Official news','Pokédex','Collection','Settings'][i]} →</button>`).join('')};
 for(const [k,[icon,label]] of Object.entries(routes)){
  const b=document.createElement('button');b.dataset.page=k;b.innerHTML='<span>'+icon+'</span> '+label;$('nav').insertBefore(b,$('nav [data-page="news"]'))
 }
 const prevRender=render;
 render=function(){
- if(extraPages[page]){main.innerHTML=extraPages[page]();status()}
+ if(extraPages[page]){main.innerHTML=extraPages[page]();status();if(page==='dust'){drawBudget();speciesList();if(!dexData&&!dexBusy)loadDex().then(speciesList)}}
  else{prevRender();
  if(page==='home'){
  const introEl=main.querySelector('.intro');
  if(profile.name)introEl.querySelector('h1').textContent='Welcome, '+profile.name;
  if(profile.favourite)introEl.querySelector('p').textContent='Favourite Pokémon · '+profile.favourite;
- introEl.insertAdjacentHTML('afterend',links(['hunt','raids','month','trainer']))
+ introEl.insertAdjacentHTML('afterend',links(['hunt','raids','month','trainer','dust']))
  }
  if(page==='about')main.querySelector('.intro + .tile').insertAdjacentHTML('afterend',controls());
  if(page==='events')main.querySelector('.toolbar').insertAdjacentHTML('beforeend','<button class="btn" data-go="month">Month view</button>');
@@ -522,10 +695,10 @@ document.addEventListener('click',ev=>{
  alerts=alerts.some(a=>a.key===key)?alerts.filter(a=>a.key!==key):alerts.concat({key,name:eventName(e)});
  set('watch',alerts);showEvent(watch);tick()
  }
- if(h){dialog.close();term=h.replace(/^Mega |^Shadow /,'').replace('Armored Mewtwo','Mewtwo (Armored)');selected=formKey(stats.find(p=>display(p)===term)||{});navigate('hunt')}
+ if(h){pinned=true;dialog.close();term=h.replace(/^Mega |^Shadow /,'').replace('Armored Mewtwo','Mewtwo (Armored)');selected=formKey(stats.find(p=>display(p)===term)||{});navigate('hunt')}
  if(!k)return;
  if(k.startsWith('unwatch')){alerts.splice(Number(k.slice(7)),1);set('watch',alerts);render();return}
- if(k.startsWith('pick')){selected=k.slice(4);term='';render();return}
+ if(k.startsWith('pick')){pinned=true;selected=k.slice(4);term='';render();return}
  if(k.startsWith('dex')){showMon(Number(k.slice(3)));return}
  switch(k){
  case 'stats':loadStats(true);break;
@@ -542,7 +715,7 @@ document.addEventListener('click',ev=>{
  case 'list':filter=onlySaved?'bookmarks':'all';category='all';navigate('events');break;
  }
 });
-window.trainerApp={paint,newsAlert,tick};
+window.trainerApp={paint,newsAlert,tick,speciesList,updateLive};
 setInterval(tick,15000);
-})();let phaseStamp='';setInterval(()=>{document.querySelectorAll('[data-count]').forEach(el=>{const prefix=el.textContent.startsWith('Ends in')?'Ends in ':'Starts in ';el.textContent=prefix+countdown(Number(el.dataset.count))});const stamp=(eventData||[]).map(phase).join();if(stamp!==phaseStamp){phaseStamp=stamp;if(['home','events','month','raids'].includes(page))render()}},1000);setInterval(()=>loadEvents(),30*60000);applyChristmasTheme(christmasTheme);trainerApp.paint();go(location.hash.slice(1));loadEvents();if(location.protocol==='https:'||location.hostname==='localhost'){if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
+})();let phaseStamp='';setInterval(()=>{document.querySelectorAll('[data-count]').forEach(el=>{const prefix=el.textContent.startsWith('Ends in')?'Ends in ':'Starts in ';el.textContent=prefix+countdown(Number(el.dataset.count))});const stamp=(eventData||[]).map(phase).join();if(stamp!==phaseStamp){phaseStamp=stamp;trainerApp.updateLive();if(['home','events','month','raids'].includes(page))render()}},1000);setInterval(()=>loadEvents(),30*60000);setTimeout(()=>$('#splash')?.remove(),700);applyChristmasTheme(christmasTheme);trainerApp.paint();go(location.hash.slice(1));loadEvents();if(location.protocol==='https:'||location.hostname==='localhost'){if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{})}
 </script></body></html>
