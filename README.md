@@ -1,5 +1,8 @@
-# PokéPulse v0.6
+# PokéPulse v0.07
 Unofficial Pokémon GO companion. Schedule: lily dex / GO Calendar. Extended details: Leak Duck API (Leek Duck). Pokémon species and main-series stats: PokéAPI. Event details are matched by article URL and date; missing details are not inferred. Bookmarks and collection are local. Calendar export includes a configurable reminder; notification delivery depends on the calendar app. Pokémon IP belongs to its owners.
+
+## v0.07 · 17 December 2026
+The Stardust Planner includes a level finder, optional on-device English appraisal scanning, projected CP and quick level targets. Check the suggested cost type before saving. Live cards show progress and highlight events ending soon. See https://pokepulse.org/updates/ for release notes.
 
 ## v0.3 · 15 December 2026
 
@@ -26,7 +29,7 @@ Unofficial Pokémon GO companion. Schedule: lily dex / GO Calendar. Extended det
 ## v0.6 · 16 December 2026
 
 - The wider desktop layout activates at 1200 CSS pixels with a fine pointer and hover. It adds three-column event cards, mouse controls for carousels and side-by-side Shundo Hunter and Stardust tools. Phone and touch-tablet navigation stays unchanged.
-- [Legal & Information](https://pulverised.github.io/pokepulse/#info) in Settings covers device storage, network requests, terms, sources, attribution and public GitHub reporting. Avoid adding private details to public reports.
+- [Legal & Information](https://pokepulse.org/#info) in Settings covers device storage, network requests, terms, sources, attribution and public GitHub reporting. Avoid adding private details to public reports.
 - Duplicate requests now share one operation. Failed reads retry once on transient errors, fall back to cached data where available and refresh when connectivity returns. The installed web app keeps its core files and up to 50 cached artwork requests. Offline availability depends on prior successful loading and device storage.
 - Less background work while hidden, grouped dashboard redraws and deferred artwork decoding. Personal data and backup formats remain compatible with v0.5.
 - Rollback by restoring index.html, sw.js and README.md from backup/pre-v0.6 at 7a2d83d3c08959e4afddcbcfba9b9084429d5e87. Leave news.json intact so newer announcements are preserved.
