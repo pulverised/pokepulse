@@ -1,5 +1,5 @@
-const CACHE='pokepulse-v010', ART_CACHE='pokepulse-v5-art';
-const assets=['pulse-010.js','pulse-010.css','index.html','manifest.webmanifest','icon.svg','volt-180.png','volt-192.png','volt-512.png','news.json'];
+const CACHE='pokepulse-v011b', ART_CACHE='pokepulse-v5-art';
+const assets=['pulse-011b.js','pulse-011b.css','index.html','manifest.webmanifest','icon.svg','volt-180.png','volt-192.png','volt-512.png','news.json'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  await cache.addAll(assets.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})));
