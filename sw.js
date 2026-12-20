@@ -1,5 +1,5 @@
-const CACHE='pokepulse-v0124b', ART_CACHE='pokepulse-v5-art';
-const assets=['pulse-0124b.js','pulse-0124b.css','index.html','manifest.webmanifest','icon.svg','volt-180.png','volt-192.png','volt-512.png','news.json'];
+const CACHE='pokepulse-v014', ART_CACHE='pokepulse-v5-art';
+const assets=['pulse-014.js','pulse-014.css','index.html','manifest.webmanifest','icon.svg','volt-180.png','volt-192.png','volt-512.png','news.json'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  await cache.addAll(assets.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})));
@@ -54,7 +54,12 @@ self.addEventListener('fetch',e=>{
   try{const response=await fetch(req);return response.ok?response:cached||response}catch{return cached||Response.error()}
  })())
 });
+self.addEventListener('push',e=>{
+ const m=e.data.json();
+ e.waitUntil(self.registration.showNotification(m.title,{body:m.body,tag:m.key,icon:'/volt-192.png',data:{event:m.event}}))
+});
 self.addEventListener('notificationclick',e=>{
+ const id=e.notification.data?.event;
  e.notification.close();
- e.waitUntil(self.clients.openWindow('./#events'))
+ e.waitUntil(clients.openWindow(id?'/events/?reminder='+encodeURIComponent(id):e.notification.tag==='test'?'/#notifications':'/events/'))
 });
