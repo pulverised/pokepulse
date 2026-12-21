@@ -1,5 +1,5 @@
-const CACHE='pokepulse-v0151', ART_CACHE='pokepulse-v5-art';
-const assets=['pulse-0151.js','pulse-0151.css','index.html','manifest.webmanifest','icon.svg','volt-180.png','volt-192.png','volt-512.png','news.json'];
+const CACHE='pokepulse-v016', ART_CACHE='pokepulse-v5-art';
+const assets=['pulse-016.js','pulse-016.css','index.html','manifest.webmanifest','icon.svg','volt-180.png','volt-192.png','volt-512.png','news.json'];
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const cache=await caches.open(CACHE);
  await cache.addAll(assets.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})));
@@ -39,7 +39,7 @@ self.addEventListener('fetch',e=>{
  }
  if(!url.href.startsWith(self.registration.scope))return;
  const path=url.pathname.slice(new URL(self.registration.scope).pathname.length);
- if(req.mode==='navigate'&&(path===''||path==='index.html'||["events/", "shundo-hunter/", "stardust-planner/", "raids/", "calendar/", "pokedex/", "updates/", "news/"].includes(path))){
+ if(req.mode==='navigate'&&(path.startsWith('events/')||path===''||path==='index.html'||["events/", "shundo-hunter/", "stardust-planner/", "raids/", "calendar/", "pokedex/", "updates/", "news/"].includes(path))){
   e.respondWith((async()=>{
    const fallback=await caches.match(new URL('index.html',self.registration.scope).href,{cacheName:CACHE});
    try{
